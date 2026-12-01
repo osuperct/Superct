@@ -864,7 +864,7 @@ function Painel({ session }: { session: Session }) {
   return (
     <div className="mt-6">
       {mostrarAvisoInicial && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/70 p-4 backdrop-blur-md">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-background/70 p-4 backdrop-blur-md">
           <div className="animate-pulse-slow w-full max-w-sm rounded-xl border-2 border-primary bg-card p-5 text-center shadow-2xl">
             <p className="font-mono text-[10px] uppercase tracking-widest text-primary">Acesso liberado</p>
             <h2 className="mt-2 font-display text-xl tracking-tight text-foreground">

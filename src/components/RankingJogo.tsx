@@ -145,7 +145,7 @@ export default function RankingJogo({ pontos, fase, fim, onApelidoSalvo }: Props
       </button>
 
       {aberto && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4">
+        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4">
           <section className="flex h-[92vh] w-full max-w-md flex-col rounded-t-2xl border border-border bg-card p-4 shadow-2xl sm:h-auto sm:max-h-[85vh] sm:rounded-2xl">
             <header className="flex items-center justify-between gap-2 border-b border-border pb-3">
               <h2 className="flex items-center gap-2 font-display text-sm uppercase tracking-tight text-primary">

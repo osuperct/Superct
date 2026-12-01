@@ -126,7 +126,7 @@ function FichaAluno({ aluno, perfil, fechar }: { aluno: Aluno | null; perfil: Pe
 
   return (
     <Dialog open={!!aluno} onOpenChange={(v) => !v && fechar()}>
-      <DialogContent className="max-h-[88vh] overflow-y-auto">
+      <DialogContent className="z-[70] max-h-[88vh] overflow-y-auto">
         <DialogHeader><DialogTitle>{aluno?.nome}</DialogTitle></DialogHeader>
         {aluno && (
           <div className="text-sm">
