@@ -86,6 +86,7 @@ export const CAMPOS_CONTRATO: CampoDoc[] = [
       "Plano anual 12x de R$140,00",
       "Plano semestral 6x de R$150,00",
       "Plano promocional de adesão (dezembro) R$150,00",
+      "Plano promocional de adesão (dezembro) R$140,00",
     ],
   },
   { chave: "forma_pagamento", rotulo: "Forma de pagamento", opcoes: ["Pix", "Dinheiro", "Cartão", "Cartão Recorrente (link)"] },
@@ -139,7 +140,7 @@ export const CLAUSULAS_CONTRATO: { titulo: string; texto: string }[] = [
   {
     titulo: "CLÁUSULA — DO PLANO PROMOCIONAL DE ADESÃO",
     texto:
-      "Quando contratado o Plano promocional de adesão (dezembro), a mensalidade será de R$ 150,00 (cento e cinquenta reais), mantida sem reajuste pelo período de 12 (doze) meses contados da data de início. O benefício é condicionado à manutenção da matrícula ativa e ao pagamento contínuo das mensalidades. Havendo interrupção no pagamento ou inativação da matrícula, o CONTRATANTE perderá automaticamente o valor promocional, e a mensalidade passará a ser cobrada conforme a tabela de valores vigente.",
+      "Quando contratado o Plano promocional de adesão (dezembro), a mensalidade será de R$ 150,00 (cento e cinquenta reais) ou R$ 140,00 (cento e quarenta reais), conforme o valor indicado neste contrato, mantida sem reajuste pelo período de 12 (doze) meses contados da data de início. O benefício é condicionado à manutenção da matrícula ativa e ao pagamento contínuo das mensalidades. Havendo interrupção no pagamento ou inativação da matrícula, o CONTRATANTE perderá automaticamente o valor promocional, e a mensalidade passará a ser cobrada conforme a tabela de valores vigente.",
   },
   {
     titulo: "CLÁUSULA — DOS PLANOS SEMESTRAL E ANUAL, CANCELAMENTO E RESCISÃO ANTECIPADA",
