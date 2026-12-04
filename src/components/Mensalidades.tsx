@@ -6,6 +6,7 @@ import { RenovacoesAdm } from "@/components/RenovacoesAdm";
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 import { supabase } from "@/integrations/supabase/client";
+import { gerarRecibo } from "@/lib/reciboPdf";
 import {
   FORMAS,
   type Mensalidade,
@@ -837,6 +838,18 @@ function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: 
               >
                 {salvandoId === l.a.id ? "SALVANDO…" : l.m?.pago ? "PAGO" : "MARCAR PAGO"}
               </button>
+              {l.m?.pago && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const m = l.m!;
+                    void gerarRecibo({ aluno: l.a.nome, referencia: m.referencia, valor: l.valor, pagoEm: m.pago_em, forma: m.forma }).catch(() => toast.error("Não foi possível gerar o recibo."));
+                  }}
+                  className="rounded-md border border-primary px-2 py-1 font-display text-[10px] tracking-tight text-primary"
+                >
+                  RECIBO
+                </button>
+              )}
             </span>
           </li>
         ))}
