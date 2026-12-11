@@ -8,7 +8,7 @@ import { lerNotas, mediaNotas, mesExtenso } from "@/lib/avaliacao";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { linkWhats } from "@/components/PainelDia";
 
-type Aluno = { id: string; nome: string; idade: number | null; matricula: string | null; user_id: string; nascimento: string | null };
+type Aluno = { id: string; nome: string; idade: number | null; matricula: string | null; user_id: string; nascimento: string | null; telefone_emergencia: string | null };
 type Perfil = { id: string; nome_responsavel: string | null; telefone: string | null; cpf: string | null; bloqueado_em: string | null; endereco: string | null };
 
 const DESC: Record<string, string> = { contrato: "Contrato", ficha: "Ficha / PAR-Q", comprovante: "Comprovante", documento: "Documento", outro: "Outro" };
@@ -25,7 +25,7 @@ export function BuscaAdm() {
 
   useEffect(() => {
     void Promise.all([
-      supabase.from("alunos").select("id, nome, idade, matricula, user_id, nascimento").order("nome"),
+      supabase.from("alunos").select("id, nome, idade, matricula, user_id, nascimento, telefone_emergencia").order("nome"),
       supabase.from("perfis").select("id, nome_responsavel, telefone, cpf, bloqueado_em, endereco"),
     ]).then(([{ data: a }, { data: p }]) => {
       setAlunos((a ?? []) as Aluno[]);
@@ -137,6 +137,12 @@ function FichaAluno({ aluno, perfil, fechar }: { aluno: Aluno | null; perfil: Pe
             <p className={titulo}>Responsável</p>
             <p>{perfil?.nome_responsavel ?? "—"}</p>
             <p className="text-xs text-muted-foreground">{perfil?.telefone ?? ""}{perfil?.cpf ? ` • CPF ${perfil.cpf}` : ""}</p>
+            <p className="mt-1 text-xs text-muted-foreground">Emergência: {aluno?.telefone_emergencia || "não informado"}</p>
+            {aluno?.telefone_emergencia && (
+              <a target="_blank" rel="noopener noreferrer" href={linkWhats(aluno.telefone_emergencia, `Olá! Aqui é do Super CT. Precisamos falar sobre ${aluno.nome}.`)} className="mt-2 inline-flex items-center gap-1 rounded-md border border-primary px-3 py-2 font-display text-xs text-primary">
+                <MessageCircle className="size-3" /> WHATSAPP DE EMERGÊNCIA
+              </a>
+            )}
             {perfil?.endereco && <p className="text-xs text-muted-foreground">{perfil.endereco}</p>}
             {perfil?.telefone && (
               <a target="_blank" rel="noopener noreferrer" href={linkWhats(perfil.telefone, "Olá! Aqui é do Super CT 💪 ")} className="mt-2 inline-flex items-center gap-1 rounded-md bg-primary px-3 py-2 font-display text-xs text-primary-foreground">

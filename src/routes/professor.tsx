@@ -134,6 +134,7 @@ type Alu = {
   matricula: string | null;
   user_id: string;
   created_at: string;
+  telefone_emergencia: string | null;
 };
 type Perfil = {
   id: string;
@@ -257,7 +258,7 @@ function Painel({ professorId }: { professorId: string }) {
         .from("documentos")
         .select("id, tipo, nome_arquivo, caminho, created_at, user_id, aluno_id, enviado_por_professor, liberado")
         .order("created_at", { ascending: false }),
-      supabase.from("alunos").select("id, nome, idade, matricula, user_id, created_at").order("matricula"),
+      supabase.from("alunos").select("id, nome, idade, matricula, user_id, created_at, telefone_emergencia").order("matricula"),
       supabase.from("perfis").select("id, nome_responsavel, telefone, cpf, bloqueado_em"),
       supabase
         .from("mensalidades")
@@ -555,6 +556,7 @@ function Painel({ professorId }: { professorId: string }) {
           (a) => estaAtivo(a.id) && !perfis.find((p) => p.id === a.user_id)?.bloqueado_em,
         )}
         professorId={professorId}
+        telefones={Object.fromEntries(perfis.map((p) => [p.id, p.telefone ?? ""]))}
       />
 
       <section className="rounded-lg border border-border bg-card/40 p-4">

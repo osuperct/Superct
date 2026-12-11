@@ -1,27 +1,38 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, ClipboardCheck, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, ClipboardCheck, MessageCircle, Search, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
 import { MESES } from "@/lib/feriados";
 import { diasDeAula, hojeDia, isoDia, type Presenca } from "@/lib/presenca";
+import { faltasDaSemana, limitesSemana } from "@/lib/faltas";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useSidebarControl } from "./SidebarContext";
 
-type AlunoChamada = { id: string; nome: string; user_id: string; matricula: string | null };
+type AlunoChamada = { id: string; nome: string; user_id: string; matricula: string | null; telefone_emergencia?: string | null };
+
+function whatsApp(telefone: string, aluno: string, faltas: number) {
+  let numero = telefone.replace(/\D+/g, "");
+  if (numero.length === 10 || numero.length === 11) numero = `55${numero}`;
+  const texto = `Olá! Aqui é do Super CT. ${aluno} tem ${faltas} faltas nesta semana. Gostaríamos de saber se está tudo bem e se podemos ajudar.`;
+  return `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+}
 
 export function ListaChamada({
   alunos,
   professorId,
+  telefones = {},
 }: {
   alunos: AlunoChamada[];
   professorId: string;
+  telefones?: Record<string, string>;
 }) {
   const agora = new Date();
   const [ano, setAno] = useState(agora.getFullYear());
   const [mes, setMes] = useState(agora.getMonth() + 1);
   const [marcadas, setMarcadas] = useState<Set<string>>(new Set());
+  const [presencasSemana, setPresencasSemana] = useState<{ aluno_id: string; dia: string }[]>([]);
   const [salvando, setSalvando] = useState<string | null>(null);
   const [busca, setBusca] = useState("");
   const [aberto, setAberto] = useState(false);
@@ -53,6 +64,21 @@ export function ListaChamada({
   useEffect(() => {
     void carregar();
   }, [carregar]);
+
+  useEffect(() => {
+    const { inicio, fim } = limitesSemana();
+    void supabase
+      .from("presencas")
+      .select("aluno_id, dia")
+      .gte("dia", inicio)
+      .lte("dia", fim)
+      .then(({ data }) => setPresencasSemana((data ?? []) as { aluno_id: string; dia: string }[]));
+  }, []);
+
+  const alertasFaltas = useMemo(
+    () => faltasDaSemana(alunos.map((a) => a.id), presencasSemana),
+    [alunos, presencasSemana],
+  );
 
   useEffect(() => {
     setForcarRecolhida(aberto || hojeAberto);
@@ -90,6 +116,7 @@ export function ListaChamada({
           n.delete(chave);
           return n;
         });
+      if (!error) setPresencasSemana((lista) => lista.filter((p) => !(p.aluno_id === aluno.id && p.dia === dia)));
     } else {
       const { error } = await supabase.from("presencas").insert({
         aluno_id: aluno.id,
@@ -98,7 +125,10 @@ export function ListaChamada({
         professor_id: professorId,
       });
       if (error) toast.error("Não foi possível marcar a presença.");
-      else setMarcadas((s) => new Set(s).add(chave));
+      else {
+        setMarcadas((s) => new Set(s).add(chave));
+        setPresencasSemana((lista) => [...lista.filter((p) => !(p.aluno_id === aluno.id && p.dia === dia)), { aluno_id: aluno.id, dia }]);
+      }
     }
     setSalvando(null);
   }
@@ -112,6 +142,36 @@ export function ListaChamada({
         Alunos ativos do mês, de segunda a sexta. Toque no dia para marcar presença (fica azul). Dia sem
         toque conta como falta. Feriados aparecem em laranja.
       </p>
+
+      {alertasFaltas.length > 0 && (
+        <div role="alert" className="mt-3 rounded-lg border border-accent-red/60 bg-accent-red/5 p-3">
+          <h3 className="flex items-center gap-2 font-display text-sm text-accent-red">
+            <TriangleAlert className="size-4 shrink-0" /> MAIS DE 3 FALTAS NESTA SEMANA
+          </h3>
+          <p className="mt-1 text-xs text-muted-foreground">Entre em contato com a família para entender o motivo das faltas.</p>
+          <ul className="mt-2 space-y-2">
+            {alertasFaltas.map((alerta) => {
+              const aluno = alunos.find((a) => a.id === alerta.alunoId);
+              if (!aluno) return null;
+              const principal = telefones[aluno.user_id] ?? "";
+              const emergencia = aluno.telefone_emergencia ?? "";
+              return (
+                <li key={alerta.alunoId} className="rounded-md border border-border bg-background/60 p-2">
+                  <p className="text-sm font-semibold">{aluno.nome} <span className="text-accent-red">— {alerta.faltas} faltas</span></p>
+                  <p className="mt-0.5 font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
+                    {alerta.dias.map((d) => d.split("-").reverse().slice(0, 2).join("/")).join(", ")}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {principal && <a href={whatsApp(principal, aluno.nome, alerta.faltas)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md bg-primary px-2 py-1 font-display text-[10px] text-primary-foreground"><MessageCircle className="size-3" /> FALAR COM RESPONSÁVEL</a>}
+                    {emergencia && <a href={whatsApp(emergencia, aluno.nome, alerta.faltas)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md border border-primary px-2 py-1 font-display text-[10px] text-primary"><MessageCircle className="size-3" /> CONTATO DE EMERGÊNCIA</a>}
+                    {!principal && !emergencia && <span className="text-[10px] text-muted-foreground">Nenhum telefone cadastrado.</span>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
 
       <div className="mt-3 flex items-center justify-between gap-2">
         <button

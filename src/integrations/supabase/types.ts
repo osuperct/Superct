@@ -23,6 +23,7 @@ export type Database = {
           nascimento: string | null
           nome: string
           observacoes: string | null
+          telefone_emergencia: string | null
           user_id: string
         }
         ComputedFields: never
@@ -34,6 +35,7 @@ export type Database = {
           nascimento?: string | null
           nome: string
           observacoes?: string | null
+          telefone_emergencia?: string | null
           user_id: string
         }
         Update: {
@@ -44,6 +46,7 @@ export type Database = {
           nascimento?: string | null
           nome?: string
           observacoes?: string | null
+          telefone_emergencia?: string | null
           user_id?: string
         }
         Relationships: []

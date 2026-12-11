@@ -15,9 +15,10 @@ import { supabase } from "@/integrations/supabase/client";
 
 type Renovacao = { id: string; aluno_id: string | null; plano: string; forma: string; inicio: string; fim: string; vencimento: string; valor_total: number | null; aluno: string };
 
-export function RenovacaoResponsavel({ uid, enabled, onConfirmado }: { uid: string; enabled: boolean; onConfirmado: () => void }) {
+export function RenovacaoResponsavel({ uid, enabled, onConfirmado, onEstadoChange }: { uid: string; enabled: boolean; onConfirmado: () => void; onEstadoChange?: (estado: "desativado" | "livre" | "pendente") => void }) {
   const { setForcarRecolhida } = useSidebarControl();
   const [renov, setRenov] = useState<Renovacao | null>(null);
+  const [verificado, setVerificado] = useState(false);
   const [aceitou, setAceitou] = useState(false);
   const [bio, setBio] = useState<boolean | null>(null);
   const [preparo, setPreparo] = useState<{ id: string; challenge: string; rpId: string; em: number } | null>(null);
@@ -26,15 +27,17 @@ export function RenovacaoResponsavel({ uid, enabled, onConfirmado }: { uid: stri
   const [erro, setErro] = useState("");
 
   useEffect(() => {
-    if (!enabled) { setRenov(null); return; }
+    if (!enabled) { setRenov(null); setVerificado(false); return; }
     let ativo = true;
+    setVerificado(false);
     void (async () => {
       const { data } = await supabase.from("renovacoes_contrato").select("id, aluno_id, plano, forma, inicio, fim, vencimento, valor_total").eq("user_id", uid).eq("status", "pendente").order("created_at").limit(1);
       const r = data?.[0];
-      if (!ativo || !r) { if (ativo) setRenov(null); return; }
+      if (!ativo) return;
+      if (!r) { setRenov(null); setVerificado(true); return; }
       let aluno = "";
       if (r.aluno_id) { const { data: a } = await supabase.from("alunos").select("nome").eq("id", r.aluno_id).maybeSingle(); aluno = a?.nome ?? ""; }
-      if (ativo) setRenov({ ...r, valor_total: r.valor_total === null ? null : Number(r.valor_total), aluno });
+      if (ativo) { setRenov({ ...r, valor_total: r.valor_total === null ? null : Number(r.valor_total), aluno }); setVerificado(true); }
     })();
     void biometriaDisponivel().then((b) => { if (ativo) setBio(b); });
     return () => { ativo = false; };
@@ -58,6 +61,9 @@ export function RenovacaoResponsavel({ uid, enabled, onConfirmado }: { uid: stri
 
   const aberto = enabled && !!renov;
   useEffect(() => { setForcarRecolhida(aberto); return () => setForcarRecolhida(false); }, [aberto, setForcarRecolhida]);
+  useEffect(() => {
+    onEstadoChange?.(!enabled ? "desativado" : verificado ? (aberto ? "pendente" : "livre") : "desativado");
+  }, [aberto, enabled, onEstadoChange, verificado]);
 
   async function confirmar() {
     if (!renov || !preparo || salvando) return;

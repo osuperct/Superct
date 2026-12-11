@@ -1,4 +1,5 @@
 import { ResumoResponsavel } from "@/components/ResumoResponsavel";
+import { TelefoneEmergencia } from "@/components/TelefoneEmergencia";
 import type { ResumoMensalidade } from "@/components/MensalidadeResponsavel";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -47,7 +48,7 @@ export const Route = createFileRoute("/conta")({
   component: ContaPage,
 });
 
-type Aluno = { id: string; nome: string; idade: number | null; matricula: string | null };
+type Aluno = { id: string; nome: string; idade: number | null; matricula: string | null; telefone_emergencia: string | null };
 type Documento = {
   id: string;
   tipo: string;
@@ -648,6 +649,8 @@ function Painel({ session }: { session: Session }) {
   const [documentosNovos, setDocumentosNovos] = useState(0);
   const [avisoFechado, setAvisoFechado] = useState(false);
   const [estadoRecesso, setEstadoRecesso] = useState<{ uid: string; bloqueado: boolean } | null>(null);
+  const [estadoRenovacao, setEstadoRenovacao] = useState<"desativado" | "livre" | "pendente">("desativado");
+  const [avisoEmergenciaAberto, setAvisoEmergenciaAberto] = useState(false);
   const atualizarBloqueioRecesso = useCallback((bloqueado: boolean) => {
     setEstadoRecesso({ uid, bloqueado });
   }, [uid]);
@@ -657,7 +660,7 @@ function Painel({ session }: { session: Session }) {
 
   const recarregar = useCallback(async () => {
     const [{ data: a }, { data: d }, { data: todos }, { data: fichas }] = await Promise.all([
-      supabase.from("alunos").select("id, nome, idade, matricula").eq("user_id", uid).order("created_at"),
+      supabase.from("alunos").select("id, nome, idade, matricula, telefone_emergencia").eq("user_id", uid).order("created_at"),
       supabase
         .from("documentos")
         .select("id, tipo, nome_arquivo, caminho, created_at, aluno_id, enviado_por_professor, liberado")
@@ -896,7 +899,14 @@ function Painel({ session }: { session: Session }) {
       )}
       <LembreteAcesso emailLogado={session.user.email} />
       <RecessoResponsavel uid={uid} enabled={aprovado === true && !bloqueado && !mostrarAvisoInicial && papeisUid === uid && !ehProfessor && !ehAdm} onConfirmado={() => void recarregar()} onBloqueioChange={atualizarBloqueioRecesso} />
-      <RenovacaoResponsavel uid={uid} enabled={aprovado === true && !bloqueado && !mostrarAvisoInicial && papeisUid === uid && !ehProfessor && !ehAdm && estadoRecesso?.uid === uid && !estadoRecesso.bloqueado} onConfirmado={() => void recarregar()} />
+      <RenovacaoResponsavel uid={uid} enabled={aprovado === true && !bloqueado && !mostrarAvisoInicial && papeisUid === uid && !ehProfessor && !ehAdm && estadoRecesso?.uid === uid && !estadoRecesso.bloqueado} onConfirmado={() => void recarregar()} onEstadoChange={setEstadoRenovacao} />
+      <TelefoneEmergencia
+        uid={uid}
+        alunos={alunos}
+        enabled={aprovado === true && !bloqueado && !mostrarAvisoInicial && papeisUid === uid && !ehProfessor && !ehAdm && estadoRecesso?.uid === uid && !estadoRecesso.bloqueado && estadoRenovacao === "livre"}
+        onSalvo={() => void recarregar()}
+        onAvisoChange={setAvisoEmergenciaAberto}
+      />
 
       <Accordion type="multiple" value={topicosAbertos} onValueChange={alterarTopicos} className="mt-4 space-y-2">
         <div className="rounded-md border border-border bg-card/50 px-4 py-3">
@@ -1045,7 +1055,7 @@ function Painel({ session }: { session: Session }) {
         </AccordionItem>
       </Accordion>
 
-      <AvaliacaoResponsavel uid={uid} alunos={alunos} avisoHabilitado={avaliacaoPodeNotificar(aprovado !== null, mostrarAvisoInicial, estadoRecesso?.uid !== uid || estadoRecesso.bloqueado)} />
+      <AvaliacaoResponsavel uid={uid} alunos={alunos} avisoHabilitado={avaliacaoPodeNotificar(aprovado !== null, mostrarAvisoInicial || avisoEmergenciaAberto, estadoRecesso?.uid !== uid || estadoRecesso.bloqueado || estadoRenovacao !== "livre")} />
 
     </div>
   );

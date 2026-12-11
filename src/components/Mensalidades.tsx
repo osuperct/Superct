@@ -670,7 +670,7 @@ export function Mensalidades({
 }
 
 function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: Alu[]; mensalidades: Mensalidade[]; planos: PlanoContrato[]; recarregar: () => void }) {
-  const [mes, setMes] = useState(refMes(new Date(), -1));
+  const [mes, setMes] = useState(refMes());
   const [filtro, setFiltro] = useState<"todos" | "atraso" | "pagos">("todos");
   const [salvandoId, setSalvandoId] = useState<string | null>(null);
   const [dataPago, setDataPago] = useState<Record<string, string>>({});

@@ -141,6 +141,13 @@
       "when": 1794847545585,
       "tag": "0019_avaliacoes_super_lidas",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796992167025,
+      "tag": "0020_telefone_emergencia_alunos",
+      "breakpoints": true
     }
   ]
 }
