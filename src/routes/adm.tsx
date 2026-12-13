@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { cadastrarProfessor } from "@/lib/adm.functions";
 import { definirAcessoConta, definirAprovacaoConta, excluirConta, listarAcessosContas, type ContaAcesso } from "@/lib/adm";
+import { refMes } from "@/lib/mensalidade";
 import { AppMidias } from "@/components/AppMidias";
 import { ContratosAdm } from "@/components/ContratosAdm";
 import { ProdutosAdm } from "@/components/ProdutosAdm";
@@ -209,6 +210,7 @@ function Aprovacoes() {
   const [verBloqueados, setVerBloqueados] = useState(false);
 
   const [alunosPorConta, setAlunosPorConta] = useState<Record<string, string[]>>({});
+  const [matriculasInativas, setMatriculasInativas] = useState<Record<string, string[]>>({});
 
   const carregar = useCallback(async () => {
     try {
@@ -217,15 +219,29 @@ function Aprovacoes() {
       setContas([]);
     }
     try {
-      const { data } = await supabase.from("alunos").select("user_id, nome");
+      const { data } = await supabase.from("alunos").select("id, user_id, nome");
       const mapa: Record<string, string[]> = {};
       for (const a of data ?? []) {
         if (!a.user_id) continue;
         (mapa[a.user_id] ??= []).push(a.nome ?? "");
       }
       setAlunosPorConta(mapa);
+
+      /* aluno sem mensalidade ativa no mês tem matrícula inativa; o cadastro vai para a lista de inativos */
+      const { data: mens } = await supabase
+        .from("mensalidades")
+        .select("aluno_id, ativo")
+        .eq("referencia", refMes());
+      const inativosPorAluno = new Set((mens ?? []).filter((m) => !m.ativo).map((m) => m.aluno_id));
+      const inativos: Record<string, string[]> = {};
+      for (const a of data ?? []) {
+        if (!a.user_id || !inativosPorAluno.has(a.id)) continue;
+        (inativos[a.user_id] ??= []).push(a.nome ?? "");
+      }
+      setMatriculasInativas(inativos);
     } catch {
       setAlunosPorConta({});
+      setMatriculasInativas({});
     }
   }, []);
 
@@ -278,9 +294,15 @@ function Aprovacoes() {
     }
   }
 
-  /* cadastros bloqueados pela ADM ficam na lista de inativos, separados dos que aguardam aprovação */
-  const bloqueados = (contas ?? []).filter((c) => !c.aprovado && Boolean(c.bloqueadoEm));
-  const ativos = (contas ?? []).filter((c) => c.aprovado || !c.bloqueadoEm);
+  /* cadastros inativos — bloqueados pela ADM ou com matrícula inativa no mês — ficam separados dos ativos */
+  const inativo = (c: ContaAcesso) => {
+    if (c.bloqueadoEm) return true;
+    const nomes = alunosPorConta[c.id] ?? [];
+    if (nomes.length === 0) return false;
+    return (matriculasInativas[c.id] ?? []).length >= nomes.length;
+  };
+  const bloqueados = (contas ?? []).filter(inativo);
+  const ativos = (contas ?? []).filter((c) => !inativo(c));
   const pendentes = ativos.filter((c) => !c.aprovado);
   const t = busca.trim().toLowerCase();
   const combina = (c: ContaAcesso) => {
@@ -304,7 +326,7 @@ function Aprovacoes() {
         <h2 className="flex items-center gap-2 font-display text-lg tracking-tight">
           <BadgeCheck className="size-4 text-primary" /> CADASTROS
           {contas !== null && (
-            <span className="text-sm text-muted-foreground">({contas.length})</span>
+            <span className="text-sm text-muted-foreground">({ativos.length})</span>
           )}
           {pendentes.length > 0 && (
             <span className="rounded-full bg-primary px-2 py-0.5 font-mono text-[10px] text-primary-foreground">
@@ -325,8 +347,8 @@ function Aprovacoes() {
         </button>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">
-        Gerencie os responsáveis cadastrados. Aprove, bloqueie ou exclua cadastros; use o WhatsApp para
-        confirmar.
+        Gerencie os responsáveis cadastrados. A lista mostra só os cadastros ativos; inativos e bloqueados
+        ficam na lista abaixo. Aprove, bloqueie ou exclua cadastros; use o WhatsApp para confirmar.
       </p>
 
 
@@ -486,6 +508,9 @@ function Aprovacoes() {
                         <p className="mt-0.5 text-xs text-muted-foreground">
                           Inativo desde {new Date(c.bloqueadoEm).toLocaleDateString("pt-BR")}
                         </p>
+                      )}
+                      {!c.bloqueadoEm && (matriculasInativas[c.id] ?? []).length > 0 && (
+                        <p className="mt-0.5 text-xs text-muted-foreground">Matrícula inativa neste mês</p>
                       )}
                       <div className="mt-2 flex flex-wrap gap-2">
                         <button
