@@ -395,7 +395,11 @@ function Index() {
           </div>
         </section>
 
-        <VideoShowcase videos={videosApp} />
+        <VideoShowcase
+          videos={videosApp}
+          fotos={(cards.find((c) => c.nome === "SUPER CAMPÃO — AULAS ESPECIAIS")?.fotos ?? []).slice(0, 12)}
+          tituloFotos="Aulas especiais — últimas fotos"
+        />
 
         <section id="cards-inicio" className="px-4 py-12">
           <div className="mb-8 flex items-center gap-2">

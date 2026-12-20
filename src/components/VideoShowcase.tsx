@@ -4,6 +4,7 @@ import video1 from "@/assets/video1.mp4.asset.json";
 import video2 from "@/assets/video2.mp4.asset.json";
 import video3 from "@/assets/video3.mp4.asset.json";
 import { assetUrl } from "@/lib/assetUrl";
+import { FotosEmAcao, type FotoAcao } from "@/components/FotosEmAcao";
 
 export type VideoApp = { url: string; com_som: boolean; inicio: number; fim: number | null };
 
@@ -18,7 +19,7 @@ const ZONA_CONTROLES = 74; // altura da barra nativa de controles: o gesto ali n
 const MINIMO_DEDU = 52; // deslize horizontal mínimo, em px, para passar para o próximo vídeo
 const LIMITE_VISUAL = 70; // tope do deslocamento visual durante o deslize
 
-export function VideoShowcase({ videos }: { videos?: VideoApp[] }) {
+export function VideoShowcase({ videos, fotos, tituloFotos }: { videos?: VideoApp[]; fotos?: FotoAcao[]; tituloFotos?: string }) {
   const lista = videos && videos.length > 0 ? videos : PADRAO;
   const [atual, setAtual] = useState(0);
   const [deslocamento, setDeslocamento] = useState(0);
@@ -136,6 +137,8 @@ export function VideoShowcase({ videos }: { videos?: VideoApp[] }) {
           Deslize para o lado para trocar de vídeo
         </p>
       )}
+
+      {fotos && fotos.length > 0 && <FotosEmAcao fotos={fotos} titulo={tituloFotos ?? "Fotos"} />}
     </section>
   );
 }
