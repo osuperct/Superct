@@ -3,7 +3,7 @@ import { AlertTriangle, BellRing, CheckCircle2, Clock, FileDown, MessageCircle, 
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { type Mensalidade, formatarDataIso, formatarValor, hojeIso, mesExtensoRef, refMes } from "@/lib/mensalidade";
 import { parcelaNoMes, type PlanoContrato } from "@/lib/planoContrato";
-import { MES_INICIAL, atrasosDoAluno, linkCobranca, statusPagamento, vencimentoIso } from "@/lib/financeiro";
+import { MES_INICIAL, atrasosDoAluno, linkCobranca, linkLembrete, statusPagamento, vencimentoIso } from "@/lib/financeiro";
 
 type Alu = { id: string; nome: string; matricula: string | null; user_id: string };
 
@@ -22,7 +22,7 @@ export function ResumoFinanceiro({
 }) {
   const mesAtual = refMes();
   const hoje = hojeIso();
-  const [aberto, setAberto] = useState<null | "atrasados" | "renovacoes">(null);
+  const [aberto, setAberto] = useState<null | "receber" | "atrasados" | "renovacoes">(null);
   const [mesPdf, setMesPdf] = useState(refMes(new Date(), -1));
   const planoDe = (id: string) => planos.find((p) => p.alunoId === id);
 
@@ -41,7 +41,10 @@ export function ResumoFinanceiro({
 
   const doMes = useMemo(() => linhasMes(mesAtual), [alunos, mensalidades, planos]); // eslint-disable-line react-hooks/exhaustive-deps
   const recebido = doMes.filter((l) => l.status.startsWith("pago")).reduce((s, l) => s + l.valor, 0);
-  const aReceber = doMes.filter((l) => l.status === "a vencer").reduce((s, l) => s + l.valor, 0);
+  const listaReceber = doMes
+    .filter((l) => l.status === "a vencer")
+    .sort((x, y) => x.venc.localeCompare(y.venc) || x.a.nome.localeCompare(y.a.nome));
+  const aReceber = listaReceber.reduce((s, l) => s + l.valor, 0);
 
   const atrasados = useMemo(
     () =>
@@ -126,11 +129,12 @@ export function ResumoFinanceiro({
           <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Recebido</span>
           <span className="font-display text-base text-primary">{formatarValor(recebido)}</span>
         </div>
-        <div className={`${card} border-border bg-card/40`}>
+        <button type="button" onClick={() => setAberto("receber")} className={`${card} border-border bg-card/40`}>
           <Clock className="size-4 text-muted-foreground" />
-          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">A receber</span>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">A receber ({listaReceber.length})</span>
           <span className="font-display text-base">{formatarValor(aReceber)}</span>
-        </div>
+          <span className="text-[10px] text-muted-foreground">Toque para ver a lista</span>
+        </button>
         <button type="button" onClick={() => setAberto("atrasados")} className={`${card} border-destructive/60 bg-destructive/10`}>
           <AlertTriangle className="size-4 text-destructive" />
           <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Atrasados ({atrasados.length})</span>
@@ -159,7 +163,11 @@ export function ResumoFinanceiro({
         <DialogContent showCloseButton={false} aria-describedby={undefined} className="z-[70] flex max-h-[85dvh] w-[calc(100%-2rem)] max-w-screen-sm flex-col gap-0 overflow-hidden rounded-lg bg-background p-0">
           <DialogHeader className="shrink-0 border-b border-border p-4 pr-14 text-left">
             <DialogTitle className="font-display text-base">
-              {aberto === "atrasados" ? `ATRASADOS (${atrasados.length})` : `RENOVAÇÕES (${renovacoes.length})`}
+              {aberto === "receber"
+                ? `A RECEBER (${listaReceber.length})`
+                : aberto === "atrasados"
+                  ? `ATRASADOS (${atrasados.length})`
+                  : `RENOVAÇÕES (${renovacoes.length})`}
             </DialogTitle>
           </DialogHeader>
           <DialogClose asChild>
@@ -168,6 +176,38 @@ export function ResumoFinanceiro({
             </button>
           </DialogClose>
           <ul className="min-h-0 space-y-1.5 overflow-y-auto overscroll-contain p-4">
+            {aberto === "receber" &&
+              listaReceber.map(({ a, venc, valor }) => {
+                const tel = telefones[a.user_id] ?? "";
+                return (
+                  <li key={a.id} className="flex items-center justify-between gap-2 rounded-md border border-border bg-card/40 px-3 py-2 text-xs">
+                    <span className="min-w-0">
+                      <span className="font-medium">{a.nome}</span>
+                      <span className="block text-[10px] text-muted-foreground">
+                        {responsaveis[a.user_id] || "Responsável"} • {mesExtensoRef(mesAtual)}
+                      </span>
+                      <span className="block font-mono text-[10px] uppercase tracking-widest text-foreground">
+                        {formatarValor(valor)} • vence em {formatarDataIso(venc)}
+                      </span>
+                    </span>
+                    {tel ? (
+                      <a
+                        href={linkLembrete(tel, responsaveis[a.user_id] ?? "", a.nome, mesExtensoRef(mesAtual), formatarDataIso(venc), formatarValor(valor))}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex shrink-0 items-center gap-1 rounded-md bg-primary px-2 py-1.5 font-display text-[10px] tracking-tight text-primary-foreground"
+                      >
+                        <MessageCircle className="size-3.5" /> LEMBRAR
+                      </a>
+                    ) : (
+                      <span className="text-[10px] text-muted-foreground">sem telefone</span>
+                    )}
+                  </li>
+                );
+              })}
+            {aberto === "receber" && listaReceber.length === 0 && (
+              <li className="text-xs text-muted-foreground">Nada a receber este mês.</li>
+            )}
             {aberto === "atrasados" &&
               atrasados.map(({ a, itens }) => {
                 const tel = telefones[a.user_id] ?? "";

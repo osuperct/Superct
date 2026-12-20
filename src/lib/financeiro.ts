@@ -60,6 +60,23 @@ export function atrasosDoAluno(
 }
 
 /** Link de WhatsApp com mensagem de cobrança pronta (DDD 35 quando faltar). */
+function numeroWhats(telefone: string) {
+  let num = telefone.replace(/\D+/g, "");
+  if (num.length === 10 || num.length === 11) num = `55${num}`;
+  else if (num.length === 8 || num.length === 9) num = `5535${num}`;
+  return num;
+}
+
+/** Lembrete gentil para mensalidade que ainda vai vencer. */
+export function linkLembrete(telefone: string, responsavel: string, aluno: string, mes: string, vencimento: string, total: string) {
+  const primeiro = responsavel.trim().split(/\s+/)[0] || "";
+  const texto =
+    `Olá${primeiro ? `, ${primeiro}` : ""}! Aqui é do Super CT 💪 ` +
+    `Passando para lembrar da mensalidade de ${aluno} (${mes}), no valor de ${total}, com vencimento em ${vencimento}. ` +
+    `Você pode pagar pelo app em osuperct.com, na sua conta, no botão PAGAR. Se já pagou, desconsidere. Obrigado!`;
+  return `https://wa.me/${numeroWhats(telefone)}?text=${encodeURIComponent(texto)}`;
+}
+
 export function linkCobranca(telefone: string, responsavel: string, aluno: string, meses: string[], total: string) {
   let num = telefone.replace(/\D+/g, "");
   if (num.length === 10 || num.length === 11) num = `55${num}`;
