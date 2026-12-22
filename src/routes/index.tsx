@@ -4,6 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { supabase } from "@/integrations/supabase/client";
 
+import { PapaiNoel } from "@/components/PapaiNoel";
 import { VideoShowcase, type VideoApp } from "@/components/VideoShowcase";
 import { GRUPO_QG, GRUPO_VIDEOS, gruposExtras, listarMidias, type Midia } from "@/lib/midias";
 import { listarTextos, type Textos } from "@/lib/textos";
@@ -341,6 +342,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <PapaiNoel />
       <nav className="fixed top-0 z-50 w-full border-b border-border bg-background/80 px-4 py-3 backdrop-blur-md">
         <div className="mx-auto flex max-w-screen-md items-center justify-between">
           <div className="flex flex-col">
