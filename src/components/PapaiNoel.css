@@ -31,3 +31,6 @@
 @keyframes noel-cabeca { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 @keyframes noel-rir { from { margin-top: 0; } to { margin-top: -3px; } }
 .noel-espiando { height: clamp(90px, 14vw, 120px); overflow: hidden; }
+
+.noel-aceno-original { transform-origin: 50% 80%; animation: noel-balanco-original .9s ease-in-out infinite alternate; }
+@keyframes noel-balanco-original { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
