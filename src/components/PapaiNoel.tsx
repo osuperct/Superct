@@ -1,13 +1,36 @@
-import { useEffect, useState, type CSSProperties } from "react";
-import { Pause, Play, RotateCcw, Snowflake } from "lucide-react";
+import { useEffect, useId, useState, type CSSProperties } from "react";
 import { CENAS_NATAL, periodoNatal } from "@/lib/natal";
 import noelOriginal from "@/assets/papai-noel-original.png.asset.json";
 import { assetUrl } from "@/lib/assetUrl";
 import "./PapaiNoel.css";
 
-/** O desenho enviado, recortado sem redesenhar seus traços. */
+/** Articula recortes da mesma imagem; nenhum traço é gerado novamente. */
 function Noel({ andando }: { andando: boolean }) {
-  return <img src={assetUrl(noelOriginal)} alt="" aria-hidden="true" width={795} height={769} className={`noel-desenho ${andando ? "" : "noel-aceno-original"}`} />;
+  const id = useId().replace(/:/g, "");
+  const partes = [
+    { nome: "braco-a", pontos: "45,96 192,94 219,244 229,333 186,406 105,409 58,365", origem: "186px 331px" },
+    { nome: "braco-b", pontos: "413,296 445,318 468,358 485,386 497,429 474,459 438,443 430,387", origem: "425px 331px" },
+    { nome: "perna-a", pontos: "220,474 311,480 312,517 295,576 201,577 207,532", origem: "266px 487px" },
+    { nome: "perna-b", pontos: "317,482 401,473 414,531 424,577 322,579 318,531", origem: "361px 487px" },
+  ];
+  const imagem = <image href={assetUrl(noelOriginal)} width="620" height="599" />;
+  return (
+    <svg viewBox="0 0 620 599" aria-hidden="true" className={`noel-desenho ${andando ? "noel-articulado-andando" : "noel-articulado-acenando"}`}>
+      <defs>
+        <mask id={`${id}-corpo`} maskUnits="userSpaceOnUse" x="0" y="0" width="620" height="599">
+          <rect width="620" height="599" fill="white" />
+          {partes.map((parte) => <polygon key={parte.nome} points={parte.pontos} fill="black" />)}
+        </mask>
+        {partes.map((parte) => <clipPath key={parte.nome} id={`${id}-${parte.nome}`}><polygon points={parte.pontos} /></clipPath>)}
+      </defs>
+      <g mask={`url(#${id}-corpo)`}>{imagem}</g>
+      {partes.map((parte) => (
+        <g key={parte.nome} data-testid={`noel-${parte.nome}`} className={`noel-membro noel-${parte.nome}`} style={{ transformOrigin: parte.origem }}>
+          <g clipPath={`url(#${id}-${parte.nome})`}>{imagem}</g>
+        </g>
+      ))}
+    </svg>
+  );
 }
 
 export function PapaiNoel() {
@@ -15,7 +38,6 @@ export function PapaiNoel() {
   const [tocando, setTocando] = useState(false);
   const [iniciado, setIniciado] = useState(false);
   const [terminou, setTerminou] = useState(false);
-  const [rodada, setRodada] = useState(0);
 
   useEffect(() => {
     const conferir = () => setAtivo(periodoNatal(new Date()));
@@ -30,14 +52,8 @@ export function PapaiNoel() {
   }, []);
 
   if (!ativo) return null;
-  const controlar = () => {
-    if (terminou) { setRodada((r) => r + 1); setTerminou(false); }
-    setIniciado(true);
-    setTocando(terminou || !tocando);
-  };
   return (
-    <>
-      <div key={rodada} data-testid="papai-noel" data-tocando={tocando} className="noel-palco" aria-hidden="true">
+      <div data-testid="papai-noel" data-tocando={tocando} className="noel-palco" aria-hidden="true">
         {iniciado && !terminou && CENAS_NATAL.map((cena, i) => (
           <div
             key={cena.nome}
@@ -48,20 +64,10 @@ export function PapaiNoel() {
           >
             <div className="noel-orientacao">
               <Noel andando={cena.caminhada} />
-              <span className="noel-risada">Ho ho ho!</span>
+              <span className="noel-risada">{["Ho", "ho", "ho!"].map((palavra, n) => <span key={palavra} style={{ "--letra-atraso": `${n * .16}s` } as CSSProperties}>{palavra}</span>)}</span>
             </div>
           </div>
         ))}
       </div>
-      <button
-        type="button" onClick={controlar}
-        aria-label={terminou ? "Repetir Papai Noel" : tocando ? "Pausar Papai Noel" : "Animar Papai Noel"}
-        className="fixed right-3 top-20 z-[65] flex items-center gap-1 rounded-full border border-border bg-background/90 px-2 py-1.5 text-[10px] text-foreground shadow-sm"
-      >
-        <Snowflake className="size-3 text-primary" />
-        {terminou ? <RotateCcw className="size-3" /> : tocando ? <Pause className="size-3" /> : <Play className="size-3" />}
-        Natal
-      </button>
-    </>
   );
 }

@@ -1,9 +1,16 @@
 /* Fixed, clipped stage never intercepts a click or changes the document width. */
 .noel-palco { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 64; }
 .noel-ator { position: absolute; width: clamp(110px, 19vw, 160px); opacity: 0; animation-duration: var(--duracao); animation-delay: var(--atraso); animation-fill-mode: both; animation-timing-function: ease-in-out; }
-.noel-desenho { width: 100%; height: auto; filter: drop-shadow(0 5px 7px #0005); }
+.noel-desenho { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 5px 7px #0005); }
 .noel-orientacao { position: relative; }
-.noel-risada { position: absolute; top: 0; left: 8%; border-radius: 14px; background: #fff5e4; color: #a91e31; padding: 3px 7px; font: bold 11px sans-serif; white-space: nowrap; animation: noel-rir .8s ease-in-out infinite alternate; }
+.noel-risada { position: absolute; top: -12px; left: 8%; display: flex; gap: 4px; color: #cf1833; font: 900 clamp(14px, 2vw, 19px) sans-serif; white-space: nowrap; }
+.noel-risada span { display: inline-block; paint-order: stroke fill; -webkit-text-stroke: 3px #fff5e4; filter: drop-shadow(0 2px 2px #0008); animation: noel-palavra .8s ease-in-out var(--letra-atraso) infinite alternate; }
+.noel-membro { transform-box: view-box; }
+.noel-braco-a { animation: noel-braco-aceno .65s ease-in-out infinite alternate; }
+.noel-braco-b { animation: noel-braco-direito .8s ease-in-out infinite alternate-reverse; }
+.noel-perna-a { animation: noel-perna-esquerda .55s ease-in-out infinite alternate; }
+.noel-perna-b { animation: noel-perna-direita .55s ease-in-out infinite alternate-reverse; }
+.noel-articulado-acenando .noel-perna-a, .noel-articulado-acenando .noel-perna-b { animation-duration: 1.2s; }
 .noel-mao { transform-origin: 56px 108px; animation: noel-acenar .65s ease-in-out infinite alternate; }
 .noel-cabeca { transform-origin: 83px 95px; animation: noel-cabeca 1.2s ease-in-out infinite alternate; }
 .noel-perna { transform-origin: 85px 178px; animation: noel-passo .55s ease-in-out infinite alternate; }
@@ -32,5 +39,9 @@
 @keyframes noel-rir { from { margin-top: 0; } to { margin-top: -3px; } }
 .noel-espiando { height: clamp(90px, 14vw, 120px); overflow: hidden; }
 
-.noel-aceno-original { transform-origin: 50% 80%; animation: noel-balanco-original .9s ease-in-out infinite alternate; }
-@keyframes noel-balanco-original { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes noel-braco-aceno { from { transform: rotate(-3deg); } to { transform: rotate(8deg); } }
+@keyframes noel-braco-direito { from { transform: rotate(-7deg); } to { transform: rotate(3deg); } }
+@keyframes noel-perna-esquerda { from { transform: rotate(-6deg) translateY(-2px); } to { transform: rotate(6deg) translateY(-5px); } }
+@keyframes noel-perna-direita { from { transform: rotate(-6deg) translateY(-2px); } to { transform: rotate(6deg) translateY(-5px); } }
+@keyframes noel-palavra { from { transform: translateY(0) rotate(-8deg) scale(.92); } to { transform: translateY(-7px) rotate(7deg) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .noel-palco { display: none; } }
