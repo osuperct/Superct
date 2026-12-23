@@ -3,8 +3,8 @@
 .noel-ator { position: absolute; width: clamp(110px, 19vw, 160px); opacity: 0; animation-duration: var(--duracao); animation-delay: var(--atraso); animation-fill-mode: both; animation-timing-function: ease-in-out; }
 .noel-desenho { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 5px 7px #0005); }
 .noel-orientacao { position: relative; }
-.noel-risada { position: absolute; top: -12px; left: 8%; display: flex; gap: 4px; color: #cf1833; font: 900 clamp(14px, 2vw, 19px) sans-serif; white-space: nowrap; }
-.noel-risada span { display: inline-block; paint-order: stroke fill; -webkit-text-stroke: 3px #fff5e4; filter: drop-shadow(0 2px 2px #0008); animation: noel-palavra .8s ease-in-out var(--letra-atraso) infinite alternate; }
+.noel-risada { position: absolute; top: -24px; left: 8%; display: flex; gap: 4px; padding: 10px 5px; overflow: visible; color: #cf1833; font: 900 clamp(14px, 2vw, 19px) sans-serif; white-space: nowrap; }
+.noel-risada span { display: inline-block; text-shadow: -1px -1px 0 #fff5e4, 1px -1px 0 #fff5e4, -1px 1px 0 #fff5e4, 1px 1px 0 #fff5e4, 0 2px 3px #0008; animation: noel-palavra .8s ease-in-out var(--letra-atraso) infinite alternate; }
 .noel-membro { transform-box: view-box; }
 .noel-braco-a { animation: noel-braco-aceno .65s ease-in-out infinite alternate; }
 .noel-braco-b { animation: noel-braco-direito .8s ease-in-out infinite alternate-reverse; }
@@ -21,10 +21,10 @@
 .espiar-direita .noel-orientacao, .tchau-direita .noel-orientacao { transform: rotate(-20deg); }
 .espiar-esquerda { left: -38px; bottom: 8%; animation-name: noel-espiar-esquerda; }
 .espiar-esquerda .noel-orientacao { transform: scaleX(-1) rotate(-20deg); }
-.espiar-esquerda .noel-risada { transform: scaleX(-1); }
+.espiar-esquerda .noel-risada { left: 45px; }
+.espiar-direita .noel-risada, .tchau-direita .noel-risada { left: auto; right: 45px; }
 .passeio-topo { top: 100px; left: 0; animation-name: noel-direita-esquerda; }
 .passeio-topo .noel-orientacao { transform: scaleX(-1); }
-.passeio-topo .noel-risada { transform: scaleX(-1); }
 .passeio-base { bottom: 22px; left: 0; animation-name: noel-esquerda-direita; }
 .tchau-direita { right: -38px; bottom: 22%; animation-name: noel-espiar-direita; }
 .noel-palco[data-tocando="false"] *, .noel-palco[data-tocando="false"] { animation-play-state: paused !important; }
@@ -37,7 +37,8 @@
 @keyframes noel-pontinhas { from { transform: translateY(0); } to { transform: translateY(-6px); } }
 @keyframes noel-cabeca { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 @keyframes noel-rir { from { margin-top: 0; } to { margin-top: -3px; } }
-.noel-espiando { height: clamp(90px, 14vw, 120px); overflow: hidden; }
+.noel-espiando { height: clamp(90px, 14vw, 120px); overflow: visible; }
+.noel-espiando .noel-desenho { clip-path: inset(-15% -15% 20% -15%); }
 
 @keyframes noel-braco-aceno { from { transform: rotate(-3deg); } to { transform: rotate(8deg); } }
 @keyframes noel-braco-direito { from { transform: rotate(-7deg); } to { transform: rotate(3deg); } }

@@ -64,8 +64,8 @@ export function PapaiNoel() {
           >
             <div className="noel-orientacao">
               <Noel andando={cena.caminhada} />
-              <span className="noel-risada">{["Ho", "ho", "ho!"].map((palavra, n) => <span key={palavra} style={{ "--letra-atraso": `${n * .16}s` } as CSSProperties}>{palavra}</span>)}</span>
             </div>
+            <span className="noel-risada">{["Ho", "ho", "ho!"].map((palavra, n) => <span key={palavra} style={{ "--letra-atraso": `${n * .16}s` } as CSSProperties}>{palavra}</span>)}</span>
           </div>
         ))}
       </div>
