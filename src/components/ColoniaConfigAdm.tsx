@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Ticket } from 'lucide-react';
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
+import { SecaoApp } from '@/components/SecaoApp';
 import { promocaoAtiva, type ColoniaConfig } from '@/lib/colonia';
 import { coloniaConfigQuery, salvarColoniaConfig } from '@/lib/coloniaPedido';
 
@@ -47,8 +48,7 @@ export function ColoniaConfigAdm() {
   const valor = (chave: ChaveValor, v: string) => setForm((f) => (f ? { ...f, [chave]: Number(v.replace(/\D/g, '')) } : f));
 
   return (
-    <div className="mt-4 rounded-md border border-border bg-background/40 p-3">
-      <p className="flex items-center gap-2 font-display text-sm tracking-tight"><Ticket className="size-4 text-primary" /> COLÔNIA DE FÉRIAS — BANNER E INGRESSOS</p>
+    <SecaoApp titulo="COLÔNIA DE FÉRIAS — BANNER E INGRESSOS" icone={Ticket}>
       {query.isPending || !form ? (
         query.isError ? <button type="button" className="mt-2 text-sm text-primary underline" onClick={() => void query.refetch()}>Não foi possível carregar. Tentar novamente</button> : <p className="mt-2 text-sm text-muted-foreground">Carregando…</p>
       ) : (
@@ -88,6 +88,6 @@ export function ColoniaConfigAdm() {
           <button type="submit" disabled={salvar.isPending} className="w-full rounded-md bg-primary px-4 py-3 font-display text-sm text-primary-foreground disabled:opacity-50">{salvar.isPending ? 'SALVANDO…' : 'SALVAR COLÔNIA'}</button>
         </form>
       )}
-    </div>
+    </SecaoApp>
   );
 }

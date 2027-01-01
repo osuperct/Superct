@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronDown, ChevronUp, Handshake, Plus, Save, Trash2, Upload, X } from "lucide-react";
+import { Handshake, Plus, Save, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { ImagemParceiro } from "@/components/ImagemParceiro";
+import { SecaoApp } from "@/components/SecaoApp";
 import { enviarImagemParceiro, novoParceiro, parceirosQuery, salvarParceiro, type ParceiroCompleto, type ConfigParceiros } from "@/lib/parceiros";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -84,9 +85,8 @@ export function ParceirosAdm() {
   const [ocupado, setOcupado] = useState(false);
   const queryClient = useQueryClient();
   const { data, isPending, isError, refetch } = useQuery({ ...parceirosQuery(true, true), enabled: aberto });
-  return <div className="mt-4 border-t border-border pt-4">
-    <Button type="button" variant="ghost" className="h-auto w-full justify-between px-0 text-left" aria-expanded={aberto} onClick={() => setAberto(!aberto)}><span className="flex items-center gap-2 font-display text-base"><Handshake className="text-primary" /> PARCERIAS DO CT</span>{aberto ? <ChevronUp /> : <ChevronDown />}</Button>
-    {aberto && <div className="mt-4 space-y-4">
+  return <SecaoApp titulo="PARCERIAS DO CT" icone={Handshake} aberto={aberto} onAbertoChange={setAberto}>
+    <div className="space-y-4">
       {isPending && <p className="text-sm text-muted-foreground">Carregando parcerias…</p>}
       {isError && <Button variant="outline" onClick={() => void refetch()}>Tentar novamente</Button>}
       {data && <>
@@ -103,6 +103,6 @@ export function ParceirosAdm() {
         </li>)}</ul>
         {edicao && <EditarParceiro key={edicao.id} parceiro={edicao} onClose={() => setEdicao(null)} />}
       </>}
-    </div>}
-  </div>;
+    </div>
+  </SecaoApp>;
 }

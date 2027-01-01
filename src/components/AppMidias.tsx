@@ -4,6 +4,7 @@ import { toast } from "sonner";
 
 import { ParceirosAdm } from "@/components/ParceirosAdm";
 import { ColoniaConfigAdm } from "@/components/ColoniaConfigAdm";
+import { SecaoApp } from "@/components/SecaoApp";
 import { CortarImagem } from "@/components/CortarImagem";
 import { criarTurma, excluirTurma, listarTurmas, salvarTurma, type Turma } from "@/lib/turmas";
 import { CHAVES_TEXTO, listarTextos, salvarTexto, type Textos } from "@/lib/textos";
@@ -117,10 +118,7 @@ export function AppMidias() {
       {aberto && (
         <>
           {/* -------- CARTÕES -------- */}
-      <div className="mt-4 rounded-md border border-border bg-background/40 p-3">
-        <p className="flex items-center gap-2 font-display text-sm tracking-tight">
-          <ImageIcon className="size-4 text-primary" /> CARTÕES DA PÁGINA INICIAL
-        </p>
+      <SecaoApp titulo="CARTÕES DA PÁGINA INICIAL" icone={ImageIcon}>
         <select
           value={grupo}
           onChange={(e) => setGrupo(e.target.value)}
@@ -248,16 +246,14 @@ export function AppMidias() {
           }}
         />
         )}
-      </div>
+      </SecaoApp>
 
       {/* -------- NOSSO QG -------- */}
-      <div className="mt-4 rounded-md border border-border bg-background/40 p-3">
-        <p className="flex items-center gap-2 font-display text-sm tracking-tight">
-          <ImageIcon className="size-4 text-primary" /> FOTOS DO NOSSO QG
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Enquanto não houver foto aqui, a página mostra as fotos originais do QG. A descrição aparece como legenda.
-        </p>
+      <SecaoApp
+        titulo="FOTOS DO NOSSO QG"
+        icone={ImageIcon}
+        descricao="Enquanto não houver foto aqui, a página mostra as fotos originais do QG. A descrição aparece como legenda."
+      >
         {fotosQg.length > 0 && (
           <ul className="mt-2 grid grid-cols-3 gap-2">
             {fotosQg.map((f) => (
@@ -297,19 +293,17 @@ export function AppMidias() {
             await carregar();
           }}
         />
-      </div>
+      </SecaoApp>
 
       {/* -------- HORÁRIOS -------- */}
       <TabelaTurmas />
 
       {/* -------- LOGO -------- */}
-      <div className="mt-4 rounded-md border border-border bg-background/40 p-3">
-        <p className="flex items-center gap-2 font-display text-sm tracking-tight">
-          <ImageIcon className="size-4 text-primary" /> LOGO PRINCIPAL
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Enquanto não houver logo aqui, a página mostra a logo original.
-        </p>
+      <SecaoApp
+        titulo="LOGO PRINCIPAL"
+        icone={ImageIcon}
+        descricao="Enquanto não houver logo aqui, a página mostra a logo original."
+      >
         {logo?.url && (
           <div className="mt-2 flex items-center gap-2">
             <img
@@ -336,7 +330,7 @@ export function AppMidias() {
             await carregar();
           }}
         />
-      </div>
+      </SecaoApp>
 
       {/* -------- TEXTOS -------- */}
       <TextosPagina />
@@ -346,14 +340,11 @@ export function AppMidias() {
       <ParceirosAdm />
 
       {/* -------- VÍDEOS -------- */}
-      <div className="mt-4 rounded-md border border-border bg-background/40 p-3">
-        <p className="flex items-center gap-2 font-display text-sm tracking-tight">
-          <Film className="size-4 text-primary" /> SUPER CT EM AÇÃO — VÍDEOS
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Estes são os vídeos que aparecem em “SUPER CT EM AÇÃO”. Use as setas para mudar a ordem, a lixeira para
-          excluir e o botão abaixo para anexar mais vídeos.
-        </p>
+      <SecaoApp
+        titulo="SUPER CT EM AÇÃO — VÍDEOS"
+        icone={Film}
+        descricao="Estes são os vídeos que aparecem em “SUPER CT EM AÇÃO”. Use as setas para mudar a ordem, a lixeira para excluir e o botão abaixo para anexar mais vídeos."
+      >
 
         {videos.length > 0 && (
           <ul className="mt-2 space-y-3">
@@ -413,7 +404,7 @@ export function AppMidias() {
 
 
         <EnvioVideo onFim={carregar} />
-      </div>
+      </SecaoApp>
       </>
     )}
     </section>
@@ -645,13 +636,11 @@ function TextosPagina() {
   }
 
   return (
-    <div className="mt-4 rounded-md border border-border bg-background/40 p-3">
-      <p className="flex items-center gap-2 font-display text-sm tracking-tight">
-        <Type className="size-4 text-primary" /> TEXTOS DA PÁGINA INICIAL
-      </p>
-      <p className="mt-1 text-xs text-muted-foreground">
-        Escreva o título e o texto que aparecem abaixo da logo principal.
-      </p>
+    <SecaoApp
+      titulo="TEXTOS DA PÁGINA INICIAL"
+      icone={Type}
+      descricao="Escreva o título e o texto que aparecem abaixo da logo principal."
+    >
 
       {CHAVES_TEXTO.map((t) => (
         <div key={t.chave} className="mt-3">
@@ -672,7 +661,7 @@ function TextosPagina() {
           </button>
         </div>
       ))}
-    </div>
+    </SecaoApp>
   );
 }
 
@@ -735,13 +724,11 @@ function TabelaTurmas() {
   ];
 
   return (
-    <div className="mt-4 rounded-md border border-border bg-background/40 p-3">
-      <p className="flex items-center gap-2 font-display text-sm tracking-tight">
-        <Clock className="size-4 text-primary" /> HORÁRIOS DAS TURMAS
-      </p>
-      <p className="mt-1 text-xs text-muted-foreground">
-        Altere turma, horário, idade e dias. A tabela da página inicial muda assim que você salva.
-      </p>
+    <SecaoApp
+      titulo="HORÁRIOS DAS TURMAS"
+      icone={Clock}
+      descricao="Altere turma, horário, idade e dias. A tabela da página inicial muda assim que você salva."
+    >
 
       <ul className="mt-3 space-y-3">
         {turmas.map((t) => (
@@ -795,6 +782,6 @@ function TabelaTurmas() {
       >
         ADICIONAR TURMA
       </button>
-    </div>
+    </SecaoApp>
   );
 }
