@@ -37,7 +37,7 @@ export function BannerColonia() {
   },[]);
   return <section ref={banner} aria-label="Colônia de férias 2027" className="pb-3 pt-3">
     <div className="colonia-banner relative overflow-hidden border-y border-primary/60 bg-card">
-      <button type="button" aria-label={playing?'Pausar troca':'Retomar troca'} title={playing?'Pausar troca':'Retomar troca'} onClick={()=>setPlaying(value=>!value)} className="absolute left-1/2 top-0 z-10 flex size-8 -translate-x-1/2 items-center justify-center rounded-full bg-transparent text-foreground/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      <button type="button" aria-label={playing?'Pausar troca':'Retomar troca'} title={playing?'Pausar troca':'Retomar troca'} onClick={()=>setPlaying(value=>!value)} className="absolute bottom-3 right-2 z-10 flex size-8 items-center justify-center rounded-full bg-transparent text-foreground/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         {playing?<Pause className="size-3.5" aria-hidden="true"/>:<Play className="size-3.5" aria-hidden="true"/>}
       </button>
       <div ref={slides} aria-label="Imagens da colônia — deslize para o lado" role="region" tabIndex={0} onPointerDown={()=>setPlaying(false)} onKeyDown={()=>setPlaying(false)} className="colonia-slides flex overflow-x-auto">
