@@ -8,6 +8,8 @@ body:has(.colonia-banner) .super-side-rail {top:var(--colonia-rail-top,244px);tr
 .colonia-arte {display:block;}
 .colonia-convite {isolation:isolate;}
 .colonia-convite-texto {width:56%;max-width:520px;}
+.colonia-titulo-arte {width:150px;height:auto;max-width:100%;object-fit:contain;}
+@media(min-width:640px){.colonia-titulo-arte{width:230px;}}
 .colonia-personagem {position:absolute;bottom:62px;height:140px;width:22%;max-width:140px;object-fit:contain;pointer-events:none;}
 .colonia-personagem-esquerda {right:78%;}
 .colonia-personagem-direita {left:78%;}

@@ -5,6 +5,7 @@ import { Pause, Play, Ticket } from 'lucide-react';
 import type { ColoniaConfig } from '@/lib/colonia';
 import { coloniaConfigQuery } from '@/lib/coloniaPedido';
 import arte from '@/assets/colonia-ingressos-2027.png.asset.json';
+import tituloArte from '@/assets/colonia-titulo-fiel-2027.png.asset.json';
 import kael from '@/assets/colonia-kael-uniforme.webp.asset.json';
 import miah from '@/assets/colonia-miah-uniforme.webp.asset.json';
 import { assetUrl } from '@/lib/assetUrl';
@@ -57,12 +58,13 @@ function BannerColoniaAtivo({ config }: { config: ColoniaConfig }) {
           <div className="colonia-recorte"><img src={assetUrl(arte)} alt="Colônia de férias Super CT — Edição Heróis 2027, com nossos personagens" width={1024} height={1024} fetchPriority="high" className="colonia-arte w-full" /></div>
           {config.banner_data&&<p className="absolute inset-x-3 bottom-[63px] mx-auto w-fit rounded-md border border-primary bg-background/95 px-2 py-0.5 text-center font-display text-[11px] leading-tight text-primary sm:text-sm">{config.banner_data}</p>}
         </div>
-        <div className="colonia-painel colonia-convite relative flex min-w-0 shrink-0 basis-full flex-col items-center justify-center gap-2 bg-background pb-16 pt-6 text-center">
+        <div className="colonia-painel colonia-convite relative flex min-w-0 shrink-0 basis-full flex-col items-center justify-center gap-2 bg-background pb-16 pt-2 text-center">
           <img src={assetUrl(kael)} alt="Kael apontando para o convite" width={490} height={720} fetchPriority="low" className="colonia-personagem colonia-personagem-esquerda" />
           <img src={assetUrl(miah)} alt="Miah apontando para o convite" width={490} height={720} fetchPriority="low" className="colonia-personagem colonia-personagem-direita" />
-          <div className="colonia-convite-texto relative z-1 flex flex-col gap-2">
+          <div className="colonia-convite-texto relative z-1 flex flex-col items-center gap-1">
+            <img src={assetUrl(tituloArte)} alt="Colônia de férias — Edição Heróis 2027" width={549} height={157} fetchPriority="low" className="colonia-titulo-arte" />
             {config.banner_data&&<span className="font-mono text-[9px] text-secondary sm:text-xs">{config.banner_data}</span>}
-            <h2 className="text-balance font-display text-[19px] leading-tight sm:text-4xl">{palavras.join(' ')} <span className="text-primary">{destaque}</span></h2>
+            <h2 className="text-balance font-display text-[16px] leading-tight sm:text-3xl">{palavras.join(' ')} <span className="text-primary">{destaque}</span></h2>
             {config.banner_frase&&<p className="text-[10px] text-muted-foreground sm:text-sm">{config.banner_frase}</p>}
           </div>
         </div>
