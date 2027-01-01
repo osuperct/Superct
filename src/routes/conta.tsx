@@ -83,7 +83,7 @@ function ContaPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {!carregando && !session && <BannerColonia />}
+      <BannerColonia />
       <div className="pl-16">
       <main className="mx-auto max-w-screen-md px-5 py-10">
         <Link to="/" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
