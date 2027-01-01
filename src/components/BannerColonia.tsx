@@ -5,7 +5,7 @@ import { Pause, Play, Ticket } from 'lucide-react';
 import type { ColoniaConfig } from '@/lib/colonia';
 import { coloniaConfigQuery } from '@/lib/coloniaPedido';
 import arte from '@/assets/colonia-ingressos-2027.png.asset.json';
-import tituloArte from '@/assets/colonia-logo-texto-transparente.png.asset.json';
+import tituloArte from '@/assets/colonia-logo-titulo-rente.png.asset.json';
 import kael from '@/assets/colonia-kael-body-gesto.webp.asset.json';
 import miah from '@/assets/colonia-miah-body-gesto.webp.asset.json';
 import kaelBraco from '@/assets/colonia-kael-arm-gesto.webp.asset.json';
@@ -87,7 +87,7 @@ function BannerColoniaAtivo({ config }: { config: ColoniaConfig }) {
             <span aria-hidden="true" className="colonia-coracao">♥</span>
           </div>
           <div className="colonia-convite-texto relative z-1 flex flex-col items-center gap-1">
-            <img src={assetUrl(tituloArte)} alt="Super CT — Colônia de férias — Edição Heróis 2027" width={535} height={362} fetchPriority="low" className="colonia-titulo-arte" />
+            <img src={assetUrl(tituloArte)} alt="Super CT — Colônia de férias — Edição Heróis 2027" width={1384} height={990} fetchPriority="low" className="colonia-titulo-arte" />
             {config.banner_data&&<span className="font-mono text-[9px] text-secondary sm:text-xs">{config.banner_data}</span>}
             <h2 className="text-balance font-display text-[14px] leading-tight sm:text-2xl">{palavras.join(' ')} <span className="text-primary">{destaque}</span></h2>
             {config.banner_frase&&<p className="text-[9px] text-muted-foreground sm:text-xs">{config.banner_frase}</p>}
