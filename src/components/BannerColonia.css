@@ -18,3 +18,5 @@ body:has(.colonia-banner) .super-side-rail {top:var(--colonia-rail-top,244px);tr
 @keyframes colonia-vida {0%,100%{transform:scale(1)}50%{transform:scale(1.025) rotate(.4deg)}}
 @keyframes colonia-brilho {0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 24px color-mix(in srgb,var(--primary) 35%,transparent)}}
 @media(prefers-reduced-motion:reduce){.colonia-movimento,.colonia-movimento .colonia-arte,.colonia-comprar{animation:none}}
+.colonia-reserva {height:236px;}
+@media(min-width:640px){.colonia-reserva{height:286px;}}

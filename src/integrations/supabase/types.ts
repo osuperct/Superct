@@ -344,6 +344,82 @@ export type Database = {
           },
         ]
       }
+      colonia_config: {
+        Row: {
+          ativo: boolean
+          banner_data: string
+          banner_frase: string
+          banner_titulo: string
+          compra_aviso: string
+          compra_subtitulo: string
+          compra_titulo: string
+          id: number
+          link_normal_1: string
+          link_normal_10: string
+          link_normal_5: string
+          link_promo_1: string
+          link_promo_10: string
+          link_promo_5: string
+          normal_1: number
+          normal_10: number
+          normal_5: number
+          promo_1: number
+          promo_10: number
+          promo_5: number
+          promo_ate: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          banner_data?: string
+          banner_frase?: string
+          banner_titulo?: string
+          compra_aviso?: string
+          compra_subtitulo?: string
+          compra_titulo?: string
+          id?: number
+          link_normal_1?: string
+          link_normal_10?: string
+          link_normal_5?: string
+          link_promo_1?: string
+          link_promo_10?: string
+          link_promo_5?: string
+          normal_1?: number
+          normal_10?: number
+          normal_5?: number
+          promo_1?: number
+          promo_10?: number
+          promo_5?: number
+          promo_ate?: string
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          banner_data?: string
+          banner_frase?: string
+          banner_titulo?: string
+          compra_aviso?: string
+          compra_subtitulo?: string
+          compra_titulo?: string
+          id?: number
+          link_normal_1?: string
+          link_normal_10?: string
+          link_normal_5?: string
+          link_promo_1?: string
+          link_promo_10?: string
+          link_promo_5?: string
+          normal_1?: number
+          normal_10?: number
+          normal_5?: number
+          promo_1?: number
+          promo_10?: number
+          promo_5?: number
+          promo_ate?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       colonia_pedidos: {
         Row: {
           comprovante: string | null

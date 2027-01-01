@@ -162,6 +162,13 @@
       "when": 1798767877908,
       "tag": "0022_colonia_pedido_sem_chave_privada",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798769502426,
+      "tag": "0023_colonia_config_editavel",
+      "breakpoints": true
     }
   ]
 }

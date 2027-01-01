@@ -1,18 +1,33 @@
 import {describe,it,expect} from 'vitest';
-import {DIAS_COLONIA,LINKS_COLONIA,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
+import {COLONIA_PADRAO,DIAS_COLONIA,hojeBrasilia,pacotesColonia,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
 const base={nome_responsavel:'Responsável teste',nome_crianca:'Criança teste',telefone:'35988887777',forma:'Pix',mime:'image/png'};
+const PROMO='2027-01-04',DEPOIS='2027-01-05';
 describe('ingressos da colônia',()=>{
-  it('libera dez ingressos no cartão com o link informado',()=>{
-    expect(LINKS_COLONIA[10]).toBe('https://checkout.infinitepay.io/super_ct/opcKIB4U6U');
-    expect(pedidoColoniaSchema.safeParse({...base,forma:'Cartão',quantidade:10,dias:DIAS_COLONIA}).success).toBe(true);
+  it('até 04/01 valem os valores promocionais: R$60, R$250 e R$400',()=>{
+    expect([1,5,10].map(q=>valorColonia(q,COLONIA_PADRAO,PROMO))).toEqual([60,250,400]);
+    expect(valorColonia(1,COLONIA_PADRAO,'2026-12-31')).toBe(60);
   });
-  it('libera cinco ingressos no cartão com o link informado',()=>{
-    expect(LINKS_COLONIA[5]).toBe('https://checkout.infinitepay.io/super_ct/5tTthf9a90');
+  it('a partir de 05/01 valem R$70, R$300 e R$500',()=>{
+    expect([1,5,10].map(q=>valorColonia(q,COLONIA_PADRAO,DEPOIS))).toEqual([70,300,500]);
+  });
+  it('a virada acontece à meia-noite de Brasília',()=>{
+    expect(hojeBrasilia(new Date('2027-01-05T02:59:00Z'))).toBe(PROMO);
+    expect(hojeBrasilia(new Date('2027-01-05T03:00:00Z'))).toBe(DEPOIS);
+  });
+  it('na promoção, os descontos sobre o avulso são R$50 e R$200',()=>{
+    expect(pacotesColonia(COLONIA_PADRAO,PROMO).map(p=>p.desconto)).toEqual([0,50,200]);
+  });
+  it('na promoção, o cartão usa os links informados para cada pacote',()=>{
+    expect(pacotesColonia(COLONIA_PADRAO,PROMO).map(p=>p.link)).toEqual(['https://checkout.infinitepay.io/super_ct/gKKzZ6a3fu','https://checkout.infinitepay.io/super_ct/5tTthf9a90','https://checkout.infinitepay.io/super_ct/opcKIB4U6U']);
+  });
+  it('depois da promoção, não reaproveita os links dos valores antigos',()=>{
+    expect(pacotesColonia(COLONIA_PADRAO,DEPOIS).map(p=>p.link)).toEqual(['','','']);
+    expect(pacotesColonia({...COLONIA_PADRAO,link_normal_5:'https://exemplo.com/novo'},DEPOIS)[1]?.link).toBe('https://exemplo.com/novo');
+  });
+  it('aceita pedido no cartão para cinco e dez dias',()=>{
+    expect(pedidoColoniaSchema.safeParse({...base,forma:'Cartão',quantidade:10,dias:DIAS_COLONIA}).success).toBe(true);
     expect(pedidoColoniaSchema.safeParse({...base,forma:'Cartão',quantidade:5,dias:DIAS_COLONIA.slice(0,5)}).success).toBe(true);
   });
-  it('avulso custa R$60',()=>expect(valorColonia(1)).toBe(60));
-  it('cinco dias custam R$250 com R$50 de desconto',()=>{expect(valorColonia(5)).toBe(250);expect(5*60-valorColonia(5)).toBe(50);});
-  it('dez dias custam R$400 com R$200 de desconto',()=>{expect(valorColonia(10)).toBe(400);expect(10*60-valorColonia(10)).toBe(200);});
   it('permite cinco dias escolhidos entre as duas semanas',()=>expect(pedidoColoniaSchema.safeParse({...base,quantidade:5,dias:['2027-01-11','2027-01-13','2027-01-18','2027-01-20','2027-01-22']}).success).toBe(true));
   it('rejeita fim de semana e datas fora da colônia',()=>expect(pedidoColoniaSchema.safeParse({...base,quantidade:1,dias:['2027-01-16']}).success).toBe(false));
   it('rejeita dias duplicados e quantidade incorreta',()=>{expect(pedidoColoniaSchema.safeParse({...base,quantidade:5,dias:Array(5).fill(DIAS_COLONIA[0])}).success).toBe(false);expect(pedidoColoniaSchema.safeParse({...base,quantidade:5,dias:DIAS_COLONIA.slice(0,4)}).success).toBe(false);});

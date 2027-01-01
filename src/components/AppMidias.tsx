@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, Clock, Film, Image as ImageIcon, Smartphone, Tr
 import { toast } from "sonner";
 
 import { ParceirosAdm } from "@/components/ParceirosAdm";
+import { ColoniaConfigAdm } from "@/components/ColoniaConfigAdm";
 import { CortarImagem } from "@/components/CortarImagem";
 import { criarTurma, excluirTurma, listarTurmas, salvarTurma, type Turma } from "@/lib/turmas";
 import { CHAVES_TEXTO, listarTextos, salvarTexto, type Textos } from "@/lib/textos";
@@ -339,6 +340,8 @@ export function AppMidias() {
 
       {/* -------- TEXTOS -------- */}
       <TextosPagina />
+
+      <ColoniaConfigAdm />
 
       <ParceirosAdm />
 
