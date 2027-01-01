@@ -6,6 +6,12 @@ body:has(.colonia-banner) .super-side-rail {top:var(--colonia-rail-top,244px);tr
 @keyframes colonia-compra-pulso {0%,100%{filter:brightness(1);box-shadow:0 0 12px color-mix(in srgb,var(--primary) 60%,transparent)}50%{filter:brightness(1.2);box-shadow:0 0 28px color-mix(in srgb,var(--primary) 90%,transparent)}}
 .colonia-recorte {width:100%;max-width:520px;aspect-ratio:1/.53;margin-inline:auto;overflow:hidden;}
 .colonia-arte {display:block;}
+.colonia-convite {isolation:isolate;}
+.colonia-convite-texto {width:56%;max-width:520px;}
+.colonia-personagem {position:absolute;bottom:62px;height:140px;width:22%;max-width:140px;object-fit:contain;pointer-events:none;}
+.colonia-personagem-esquerda {right:78%;}
+.colonia-personagem-direita {left:78%;}
+@media(min-width:640px){.colonia-personagem{height:190px;max-width:160px;}.colonia-personagem-esquerda{right:calc(50% + 240px);}.colonia-personagem-direita{left:calc(50% + 240px);}}
 @media(min-width:640px){.colonia-painel{height:260px;}}
 .colonia-movimento .colonia-arte {animation:colonia-vida 5s ease-in-out infinite;transform-origin:center;}
 .colonia-movimento {animation:colonia-brilho 3s ease-in-out infinite;}
