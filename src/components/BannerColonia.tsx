@@ -6,8 +6,10 @@ import type { ColoniaConfig } from '@/lib/colonia';
 import { coloniaConfigQuery } from '@/lib/coloniaPedido';
 import arte from '@/assets/colonia-ingressos-2027.png.asset.json';
 import tituloArte from '@/assets/colonia-logo-texto-transparente.png.asset.json';
-import kael from '@/assets/colonia-kael-uniforme.webp.asset.json';
-import miah from '@/assets/colonia-miah-uniforme.webp.asset.json';
+import kael from '@/assets/colonia-kael-body-animado.webp.asset.json';
+import miah from '@/assets/colonia-miah-body-animado.webp.asset.json';
+import kaelBraco from '@/assets/colonia-kael-arm-animado.webp.asset.json';
+import miahBraco from '@/assets/colonia-miah-arm-animado.webp.asset.json';
 import { assetUrl } from '@/lib/assetUrl';
 import './BannerColonia.css';
 export function BannerColonia() {
@@ -49,7 +51,7 @@ function BannerColoniaAtivo({ config }: { config: ColoniaConfig }) {
     return ()=>{observer.disconnect();window.removeEventListener('scroll',atualizar);document.documentElement.style.removeProperty('--colonia-rail-top');};
   },[]);
   return <section ref={banner} aria-label="Colônia de férias 2027" className="pb-3 pt-3">
-    <div className="colonia-banner relative overflow-hidden border-y border-primary/60 bg-card">
+    <div data-animando={playing} className="colonia-banner relative overflow-hidden border-y border-primary/60 bg-card">
       <button type="button" aria-label={playing?'Pausar troca':'Retomar troca'} title={playing?'Pausar troca':'Retomar troca'} onClick={()=>setPlaying(value=>!value)} className="absolute bottom-3 right-2 z-10 flex size-8 items-center justify-center rounded-full bg-transparent text-foreground/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         {playing?<Pause className="size-3.5" aria-hidden="true"/>:<Play className="size-3.5" aria-hidden="true"/>}
       </button>
@@ -59,8 +61,14 @@ function BannerColoniaAtivo({ config }: { config: ColoniaConfig }) {
           {config.banner_data&&<p className="absolute inset-x-3 bottom-[63px] mx-auto w-fit rounded-md border border-primary bg-background/95 px-2 py-0.5 text-center font-display text-[11px] leading-tight text-primary sm:text-sm">{config.banner_data}</p>}
         </div>
         <div className="colonia-painel colonia-convite relative flex min-w-0 shrink-0 basis-full flex-col items-center justify-center gap-2 bg-background pb-16 pt-2 text-center">
-          <img src={assetUrl(kael)} alt="Kael apontando para o convite" width={490} height={720} fetchPriority="low" className="colonia-personagem colonia-personagem-esquerda" />
-          <img src={assetUrl(miah)} alt="Miah apontando para o convite" width={490} height={720} fetchPriority="low" className="colonia-personagem colonia-personagem-direita" />
+          <div role="img" aria-label="Kael sorrindo e apontando para o convite" className="colonia-personagem colonia-personagem-esquerda colonia-kael">
+            <img src={assetUrl(kael)} alt="" width={490} height={720} fetchPriority="low" />
+            <img src={assetUrl(kaelBraco)} alt="" width={490} height={720} fetchPriority="low" className="colonia-braco" />
+          </div>
+          <div role="img" aria-label="Miah sorrindo e fazendo mini coração com os dedos" className="colonia-personagem colonia-personagem-direita colonia-miah">
+            <img src={assetUrl(miah)} alt="" width={490} height={720} fetchPriority="low" />
+            <img src={assetUrl(miahBraco)} alt="" width={490} height={720} fetchPriority="low" className="colonia-braco" />
+          </div>
           <div className="colonia-convite-texto relative z-1 flex flex-col items-center gap-1">
             <img src={assetUrl(tituloArte)} alt="Super CT — Colônia de férias — Edição Heróis 2027" width={535} height={362} fetchPriority="low" className="colonia-titulo-arte" />
             {config.banner_data&&<span className="font-mono text-[9px] text-secondary sm:text-xs">{config.banner_data}</span>}

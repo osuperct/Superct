@@ -13,6 +13,16 @@ body:has(.colonia-banner) .super-side-rail {top:var(--colonia-rail-top,244px);tr
 .colonia-personagem {position:absolute;bottom:62px;height:140px;width:22%;max-width:140px;object-fit:contain;pointer-events:none;}
 .colonia-personagem-esquerda {right:78%;}
 .colonia-personagem-direita {left:78%;}
+.colonia-personagem > img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.colonia-personagem {transform-origin:50% 95%;animation:colonia-personagem-vida 2.8s ease-in-out infinite;}
+.colonia-braco {animation:colonia-gesto 2.2s ease-in-out infinite;}
+.colonia-kael .colonia-braco {transform-origin:62% 38%;}
+.colonia-miah .colonia-braco {transform-origin:48% 39%;animation-delay:-.7s;}
+.colonia-miah {animation-delay:-1.4s;}
+.colonia-banner[data-animando="false"] .colonia-personagem,.colonia-banner[data-animando="false"] .colonia-braco {animation-play-state:paused;}
+@keyframes colonia-personagem-vida {0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg) scaleY(1.015)}}
+@keyframes colonia-gesto {0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.colonia-personagem,.colonia-braco{animation:none;}}
 @media(min-width:640px){.colonia-personagem{height:190px;max-width:160px;}.colonia-personagem-esquerda{right:calc(50% + 240px);}.colonia-personagem-direita{left:calc(50% + 240px);}}
 @media(min-width:640px){.colonia-painel{height:260px;}}
 .colonia-movimento .colonia-arte {animation:colonia-vida 5s ease-in-out infinite;transform-origin:center;}
