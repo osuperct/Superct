@@ -176,6 +176,13 @@
       "when": 1798771167699,
       "tag": "0024_colonia_participantes_professor",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798771349283,
+      "tag": "0025_colonia_financeiro_adm",
+      "breakpoints": true
     }
   ]
 }

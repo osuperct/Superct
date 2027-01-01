@@ -47,6 +47,20 @@ export function valorColonia(q: number, c: ColoniaConfig = COLONIA_PADRAO, hoje:
 export const brlColonia = (v: number) => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 
 export type ParticipanteColonia = { nome_crianca: string; nome_responsavel: string; telefone: string; dias: string[] };
+// O balanço é retornado somente pela função ADM; a lista do professor não recebe valores.
+export const financeiroColoniaSchema = z.object({
+  total: z.number().nonnegative(),
+  pedidos: z.number().int().nonnegative(),
+  participantes: z.array(z.object({
+    nome_crianca: z.string(),
+    nome_responsavel: z.string(),
+    telefone: z.string(),
+    dias: z.array(z.string()),
+    valor: z.number().nonnegative(),
+    pedidos: z.number().int().nonnegative(),
+  })),
+});
+export type FinanceiroColonia = z.infer<typeof financeiroColoniaSchema>;
 const chaveCrianca = (p: ParticipanteColonia) => `${p.nome_crianca.trim().toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ')}|${p.telefone}`;
 /** Lista do professor: uma linha por criança, somando os dias pagos de todos os pedidos confirmados dela. */
 export function participantesColonia(pedidos: ParticipanteColonia[]): ParticipanteColonia[] {

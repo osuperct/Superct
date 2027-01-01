@@ -11,7 +11,7 @@
 - [x] Troca automática dos valores em 05/01 (R$70, R$300, R$500) e colônia editável/desativável na área APP.
 - [x] Links de cartão dos novos valores R$70, R$300 e R$500 cadastrados para 05/01.
 - [x] Seção Colônia SUPER na área ADM com número piscando e lista Colônia SUPER CT do professor com dias pagos.
+- [x] Balanço financeiro da colônia na área ADM, com valor pago por participante e total das vagas confirmadas.
 
 # Solicitação anterior pendente
 - [ ] Segundo telefone obrigatório diferente do principal nas novas matrículas.
-

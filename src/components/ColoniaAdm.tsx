@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { brlColonia, diaColonia } from '@/lib/colonia';
+import { coloniaFinanceiroAdmQuery } from '@/lib/coloniaPedido';
 
 const SITUACAO: Record<string, string> = {
   confirmado: 'Vaga confirmada',
@@ -32,6 +33,7 @@ export function ColoniaAdm() {
       return data;
     },
   });
+  const financeiro = useQuery({ ...coloniaFinanceiroAdmQuery, enabled: aberto });
   const confirmar = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('colonia_pedidos').update({ status: 'confirmado' }).eq('id', id);
@@ -40,6 +42,7 @@ export function ColoniaAdm() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['colonia-pedidos'] });
       void qc.invalidateQueries({ queryKey: ['colonia-participantes'] });
+      void qc.invalidateQueries({ queryKey: ['colonia-financeiro-adm'] });
       toast.success('Vaga confirmada. A criança já aparece na lista do professor.');
     },
     onError: () => toast.error('Não foi possível confirmar.'),
@@ -85,6 +88,52 @@ export function ColoniaAdm() {
           <div className="flex justify-between">
             <button disabled={page === 0} onClick={() => setPage(p => p - 1)} className="text-sm text-primary disabled:opacity-50">Anterior</button>
             <button disabled={(query.data?.length ?? 0) < 25} onClick={() => setPage(p => p + 1)} className="text-sm text-primary disabled:opacity-50">Próxima</button>
+          </div>
+          <div className="mt-6 border-t border-border pt-4" data-testid="colonia-financeiro">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display text-base text-primary">BALANÇO FINANCEIRO</h3>
+              {financeiro.isSuccess && <span className="text-xs text-muted-foreground">{financeiro.data.participantes.length} participante(s)</span>}
+            </div>
+            <p className="mt-1 text-xs text-muted-foreground">Somente vagas confirmadas entram no total arrecadado.</p>
+            {financeiro.isPending ? <p className="mt-3 text-sm text-muted-foreground">Carregando balanço…</p>
+              : financeiro.isError ? <button type="button" className="mt-3 text-sm text-primary" onClick={() => void financeiro.refetch()}>Não foi possível carregar o balanço. Tentar novamente</button>
+              : (
+                <>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <div className="rounded-lg border border-primary/40 bg-primary/5 p-3">
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Total arrecadado</p>
+                      <p data-testid="colonia-total" className="mt-1 font-display text-xl text-primary">{brlColonia(financeiro.data.total)}</p>
+                    </div>
+                    <div className="rounded-lg border border-border p-3">
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Pedidos confirmados</p>
+                      <p className="mt-1 font-display text-xl">{financeiro.data.pedidos}</p>
+                    </div>
+                  </div>
+                  {financeiro.data.participantes.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">Nenhuma vaga confirmada ainda.</p>
+                    : (
+                      <div className="mt-3 space-y-2" data-testid="colonia-financeiro-lista">
+                        {financeiro.data.participantes.map(p => (
+                          <article key={`${p.nome_crianca}|${p.telefone}`} className="rounded-lg border border-border p-3">
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0">
+                                <h4 className="font-display">{p.nome_crianca}</h4>
+                                <p className="text-sm text-muted-foreground">{p.nome_responsavel} · {p.telefone}</p>
+                              </div>
+                              <div className="shrink-0 text-right">
+                                <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Valor pago</p>
+                                <p className="font-display text-primary">{brlColonia(p.valor)}</p>
+                              </div>
+                            </div>
+                            <p className="mt-2 text-xs text-muted-foreground">{p.dias.length} dia(s) pago(s) · {p.pedidos} pedido(s)</p>
+                            <ul className="mt-1 flex flex-wrap gap-1.5">
+                              {p.dias.map(d => <li key={d} className="rounded-md border border-primary/50 px-2 py-0.5 font-mono text-xs text-primary">{diaColonia(d)}</li>)}
+                            </ul>
+                          </article>
+                        ))}
+                      </div>
+                    )}
+                </>
+              )}
           </div>
         </div>
       )}

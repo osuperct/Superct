@@ -1,7 +1,7 @@
 import type { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
 import { queryOptions } from '@tanstack/react-query';
-import { participantesColonia, type ColoniaConfig, type pedidoColoniaSchema } from './colonia';
+import { financeiroColoniaSchema, participantesColonia, type ColoniaConfig, type FinanceiroColonia, type pedidoColoniaSchema } from './colonia';
 
 export type ReservaColonia = { id: string; token: string; caminho: string | null };
 const MENSAGENS = ['Preencha', 'Selecione', 'Anexe', 'Pacote', 'Forma de pagamento', 'Não foi possível validar', 'Este pedido', 'O comprovante', 'A colônia'];
@@ -47,5 +47,15 @@ export const coloniaParticipantesQuery = queryOptions({
     const { data, error } = await supabase.rpc('colonia_participantes');
     if (error) throw error;
     return participantesColonia(data ?? []);
+  },
+});
+
+// Balanço separado: a função no banco exige ADM e soma apenas vagas confirmadas.
+export const coloniaFinanceiroAdmQuery = queryOptions({
+  queryKey: ['colonia-financeiro-adm'], refetchInterval: 60_000,
+  queryFn: async (): Promise<FinanceiroColonia> => {
+    const { data, error } = await supabase.rpc('colonia_financeiro_adm');
+    if (error) throw error;
+    return financeiroColoniaSchema.parse(data);
   },
 });

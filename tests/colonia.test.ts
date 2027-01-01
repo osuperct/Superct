@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {COLONIA_PADRAO,DIAS_COLONIA,hojeBrasilia,pacotesColonia,participantesColonia,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
+import {COLONIA_PADRAO,DIAS_COLONIA,financeiroColoniaSchema,hojeBrasilia,pacotesColonia,participantesColonia,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
 const base={nome_responsavel:'Responsável teste',nome_crianca:'Criança teste',telefone:'35988887777',forma:'Pix',mime:'image/png'};
 const PROMO='2027-01-04',DEPOIS='2027-01-05';
 describe('ingressos da colônia',()=>{
@@ -44,5 +44,17 @@ describe('ingressos da colônia',()=>{
     ]);
     expect(lista.map(p=>p.nome_crianca)).toEqual(['Ana Clara','Noah Benjamin']);
     expect(lista[1]?.dias).toEqual(['2027-01-11','2027-01-12','2027-01-20']);
+  });
+  it('balanço financeiro mantém o valor pago por criança e o total geral',()=>{
+    const balanco=financeiroColoniaSchema.parse({
+      total:310,pedidos:2,
+      participantes:[
+        {nome_crianca:'Ana Clara',nome_responsavel:'Bia',telefone:'35988880000',dias:['2027-01-11'],valor:60,pedidos:1},
+        {nome_crianca:'Noah Benjamin',nome_responsavel:'Lana Souza',telefone:'35999990000',dias:DIAS_COLONIA.slice(0,5),valor:250,pedidos:1},
+      ],
+    });
+    expect(balanco.total).toBe(310);
+    expect(balanco.participantes.map(p=>p.valor)).toEqual([60,250]);
+    expect(balanco.participantes[1]?.dias).toHaveLength(5);
   });
 });

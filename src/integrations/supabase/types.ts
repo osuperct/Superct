@@ -1404,6 +1404,10 @@ export type Database = {
         }
         Returns: Json
       }
+      colonia_financeiro_adm: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       colonia_participantes: {
         Args: Record<PropertyKey, never>
         Returns: {
