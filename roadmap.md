@@ -15,3 +15,7 @@
 
 # Solicitação anterior pendente
 - [ ] Segundo telefone obrigatório diferente do principal nas novas matrículas.
+
+# Jogo do Gosmão
+- [ ] Adicionar à seção Jogo com abertura em tela cheia — aguarda arquivo ou novo link público; o link enviado informa que a página não está mais compartilhada.
+- [ ] Registrar a pontuação do aluno logado em ranking próprio — aguarda acesso ao jogo para verificar como obter e validar os resultados.
