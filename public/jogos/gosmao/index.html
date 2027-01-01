@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="#000000" name="theme-color"/>
+<link href="data:," rel="icon"/>
+<title>Jogo do Gosmão — Super CT</title>
+<link as="image" fetchpriority="high" href="https://project--f98de061-dc8c-43b5-9c7f-56210aba7b2d.lovable.app/__l5e/assets-v1/0d327d92-2332-4ccd-9fa2-05f5d161d99f/gosmao-capa-gosmao.webp" rel="preload"/>
+<link href="https://fonts.googleapis.com/" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<!-- fonte SEM bloquear a primeira pintura: dentro do aplicativo a
+     folha do Google Fonts segurava a tela preta até baixar/falhar;
+     a capa aparece já com a fonte do aparelho e troca quando chega -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" media="all" rel="stylesheet"/>
+<noscript></noscript>
+<link href="./style.css" rel="stylesheet"/></head>
+<body class="browser">
+<div id="wrap">
+<canvas height="540" id="game" width="960"></canvas>
+<div id="hud">
+<span class="pill" id="heartsPill"><span id="hearts">♥♥♥</span><span id="livesNum">3</span></span>
+<span class="pill" title="Pontos do ranking · danos sofridos">⭐ <span id="score">450</span> · 💥 <span id="dmg">0</span></span>
+<span class="pill" id="showerPill">🚿 <span id="showerTime">2:00</span>
+<span id="showerBarWrap"><span id="showerBar" style="display:block"></span></span>
+</span>
+<span aria-label="Quedas na lama: 0 de 3" class="pill" id="mudPill" role="status">Lama <span id="mudDots">⚪⚪⚪</span></span>
+<button aria-label="⛶ TELA CHEIA (TV)" class="hudBtn" id="btnFsHud" title="⛶ TELA CHEIA (TV) — tecla F ou △/Y no controle">⛶</button>
+<button aria-label="Pausar" class="hudBtn" id="btnPause">⏸</button>
+<button aria-label="Ligar ou desligar o som" class="hudBtn" id="btnSound">🔊</button>
+</div>
+<!-- Voz do Gosmão, pum, música do tubarão e música da seleção
+       de personagens declarados AQUI no HTML, igual à imagem da
+       capa: assim eles vão junto quando o jogo é exportado num
+       arquivo só para abrir no Chrome. Antes eram criados só no
+       JavaScript (new Audio("assets/...")) e o arquivo baixado
+       ficava sem a pasta assets/ do lado — na TV o jogo aparecia,
+       mas sem voz, sem a música do tubarão e sem a da seleção.
+       ATENÇÃO: na exportação os MP3 entram embutidos com o tipo
+       genérico "application/octet-stream" (a imagem o Chrome
+       reconhece pelo conteúdo, o áudio NÃO: ele recusa tocar).
+       Por isso o JavaScript corrige o tipo para "audio/mpeg" ao
+       abrir (fixAudioSrc) — sem isso, imagem certa e som zero. -->
+<!-- preload só de metadados: baixar os 4 MP3 inteiros na abertura
+       competia com a capa dentro do aplicativo (tela preta demorada);
+       o som carrega no primeiro toque (unlockAudio) -->
+<audio id="audioVoice" preload="metadata" src="https://project--f98de061-dc8c-43b5-9c7f-56210aba7b2d.lovable.app/__l5e/assets-v1/bbd3e0eb-af54-4c3a-bdfd-229392ee378e/gosmao-gosmao-voz.mp3"></audio>
+<audio id="audioPum" preload="metadata" src="https://project--f98de061-dc8c-43b5-9c7f-56210aba7b2d.lovable.app/__l5e/assets-v1/fb4f1160-cfdc-445a-8488-87ab9d496be5/gosmao-pum-1m09-1m16.mp3"></audio>
+<audio id="audioShark" loop="" preload="metadata" src="https://project--f98de061-dc8c-43b5-9c7f-56210aba7b2d.lovable.app/__l5e/assets-v1/f517ea46-76c8-41e2-aa49-06cff417f902/gosmao-fundo-tubarao-1m26-1m50.mp3"></audio>
+<audio id="audioSelect" loop="" preload="metadata" src="https://project--f98de061-dc8c-43b5-9c7f-56210aba7b2d.lovable.app/__l5e/assets-v1/f89bb137-8bd9-4157-a09a-56ad6808b4f1/gosmao-selecao-2m04-2m15.mp3"></audio>
+<button aria-label="Toque para ligar o som do jogo" id="btnSoundUnlock">🔊 TOQUE PARA LIGAR O SOM</button>
+<div id="banner"></div>
+<div aria-live="polite" id="padToast" role="status"></div>
+<div id="breath">😮‍💨 SEGURA O FÔLEGO!
+    <div id="breathBarWrap"><div id="breathBar"></div></div>
+</div>
+<div id="baseExit"><span id="baseExitLabel">⏰ SAI DA BASE! 3</span>
+<div id="baseExitBarWrap"><div id="baseExitBar"></div></div>
+</div>
+<div id="touch">
+<div class="tGroup">
+<button aria-label="Correr para a esquerda" class="tBtn" id="btnLeft">◀</button>
+<button aria-label="Correr para a direita" class="tBtn" id="btnRight">▶</button>
+</div>
+<button aria-label="Pular" class="tBtn" id="btnJump">PULAR<br/>⬆</button>
+</div>
+<button aria-label="Pular a cena do banho" id="btnSkipWin">Pular ⏭</button>
+<button aria-label="Virar o jogo para o outro lado" id="btnFlipSide">🔄 Virar o lado</button>
+<!-- Capa -->
+<section class="screen on" id="cover">
+<img alt="Capa do jogo: o Gosmão, monstro verde, perseguindo Kal-El e Miah no circuito do Super CT. Hoje tem circuito do Gosmão!" class="capa" fetchpriority="high" src="https://project--f98de061-dc8c-43b5-9c7f-56210aba7b2d.lovable.app/__l5e/assets-v1/0d327d92-2332-4ccd-9fa2-05f5d161d99f/gosmao-capa-gosmao.webp"/>
+<div class="shade"></div>
+<div id="rotateHint">📱 Na horizontal você vê muito mais do circuito! Toque no botão amarelo e vire o celular deitado. Para TV com controle, abra o jogo dentro do aplicativo: pelo link no Google, as barras de cima e de baixo ficam e o controle não conecta — o botão azul 📺 TV + CONTROLE explica o caminho.</div>
+<!-- Na horizontal estes botões viram UMA barra escura embaixo,
+         igual à capa da conversa (lojinha · vertical · JOGAR · tela
+         cheia em pílula numa fileira só, aviso do controle flutuando
+         logo acima da barra), em vez de cada um num canto da tela.
+         Em pé o #coverDock é display:contents e nada muda. -->
+<div id="coverDock">
+<button aria-label="Abrir a lojinha de roupinhas" class="shopBtn" id="btnShopCover">🛍️ LOJINHA · 🪙 0</button>
+<button class="landBtn" id="btnLandCover">📱↔️ Jogar na horizontal</button>
+<button class="bigBtn" id="btnPlay">▶ JOGAR</button>
+<button aria-label="⛶ TELA CHEIA (TV)" class="fsBtn" id="btnFsCover">⛶ TELA CHEIA (TV)</button>
+<div class="blocked" id="padHint">🎮 Pelo link, a página não libera o controle aqui — ele não conecta pelo Google. Abra o jogo dentro do aplicativo para o controle funcionar (no toque, joga normal)</div>
+</div>
+</section>
+<!-- Escolha do herói -->
+<section class="screen panelScreen" id="heroScreen">
+<h1 class="title">ESCOLHA SEU HERÓI</h1>
+<p class="subtitle">O Gosmão está solto no circuito do Super CT! Corra, pule e se esconda nas bases para fugir do fedor.</p>
+<div id="heroCards">
+<button class="heroCard kal" id="cardKal">
+<canvas aria-label="Kal-El, menino de cabelo branco e azul espetado, vestindo a roupinha equipada" class="heroPreview" height="330" id="previewKal" role="img" width="264"></canvas>
+<div class="nome">KAL-EL</div>
+<div class="desc">Cabelo espetado e coragem de sobra!</div>
+<span class="outfitBadge" id="outfitKal">👕 Uniforme Super CT</span>
+</button>
+<button class="heroCard miah" id="cardMiah">
+<canvas aria-label="Miah, menina de cabelo rosa e roxo, vestindo a roupinha equipada" class="heroPreview" height="330" id="previewMiah" role="img" width="264"></canvas>
+<div class="nome">MIAH</div>
+<div class="desc">Rápida, esperta e rainha da cambalhota!</div>
+<span class="outfitBadge" id="outfitMiah">👕 Uniforme Super CT</span>
+</button>
+</div>
+<button aria-controls="howtoPanel" aria-expanded="false" id="btnHowto">📖 COMO JOGAR <span aria-hidden="true" class="howtoArrow">▼</span></button>
+<div class="btnRow heroBtnRow">
+<button class="shopBtn" id="btnShopHero">🛍️ LOJINHA · 🪙 0</button>
+<button class="smallBtn landBtn" id="btnLandHero">📱↔️ Jogar na horizontal</button>
+</div>
+</section>
+<!-- Pausa -->
+<section class="screen" id="pauseScreen">
+<h1 class="title">PAUSADO</h1>
+<p class="subtitle">O Gosmão está esperando... segurando o peido! 💨</p>
+<div class="btnRow">
+<button class="bigBtn green" id="btnResume">▶ CONTINUAR</button>
+<button aria-label="⛶ TELA CHEIA (TV)" class="smallBtn fsBtn" id="btnFsPause">⛶ TELA CHEIA (TV)</button>
+<button class="smallBtn landBtn" id="btnLandPause">📱↔️ Jogar na horizontal</button>
+<button class="smallBtn" id="btnQuitPause">Trocar de herói</button>
+</div>
+</section>
+<!-- Fim de jogo -->
+<section class="screen panelScreen" id="overScreen">
+<div aria-label="O Gosmão rindo de boca aberta" class="gosmaoCrop rindo" role="img"></div>
+<h1 class="title" id="overTitle">O FEDOR TE PEGOU!</h1>
+<p class="subtitle" id="overSub">O Gosmão riu, arrotou e venceu dessa vez... Mas herói do Super CT nunca desiste!</p>
+<div aria-label="Conta detalhada da pontuação" class="scoreBox" id="overScore"></div>
+<div class="btnRow">
+<button class="bigBtn" id="btnAgain">↻ JOGAR DE NOVO</button>
+<button class="shopBtn" id="btnShopOver">🛍️ LOJINHA · 🪙 0</button>
+<button class="smallBtn" id="btnHeroOver">Trocar de herói</button>
+</div>
+</section>
+<!-- Vitória -->
+<section class="screen panelScreen" id="winScreen">
+<div aria-label="O Gosmão derrotado, coberto de bolhas de sabão depois do banho" class="gosmaoCrop banho" role="img"></div>
+<h1 class="title">VOCÊ VENCEU!</h1>
+<p class="subtitle">🚿 O Gosmão tomou banho e ficou cheirosinho, coberto de bolhas! O Super CT está a salvo!</p>
+<div aria-label="Conta detalhada da pontuação" class="scoreBox" id="winScore"></div>
+<div class="btnRow">
+<button class="bigBtn green" id="btnAgainWin">↻ JOGAR DE NOVO</button>
+<button class="shopBtn" id="btnShopWin">🛍️ LOJINHA · 🪙 0</button>
+<button class="smallBtn" id="btnHeroWin">Trocar de herói</button>
+</div>
+</section>
+<!-- Lojinha de roupinhas -->
+<section class="screen panelScreen" id="shopScreen">
+<div id="shopHead">
+<h1 class="title">🛍️ LOJINHA DO SUPER CT</h1>
+<div id="shopWallet">
+<span class="pill coinPill">🪙 <span id="shopCoins">0</span> moedas</span>
+<span class="pill">🏆 Recorde: <span id="shopRecord">—</span></span>
+</div>
+<p class="shopNote">Jogue e ganhe moedas: <b>pontos ÷ 10</b> no fim de cada partida, <b>+50</b> se bater o recorde! As moedas e as roupinhas compradas <b>valem para Kal-El e Miah</b> — escolha o herói e equipe a roupinha dele.</p>
+<div aria-label="Escolher o herói para vestir" id="shopTabs" role="tablist"></div>
+<p id="shopMsg" role="status"></p>
+</div>
+<div id="shopGrid"></div>
+<div class="btnRow">
+<button class="bigBtn green" id="btnShopBack">⬅ VOLTAR</button>
+</div>
+</section>
+<!-- Guia do Modo TV (espelhar enchendo a televisão) -->
+<div aria-labelledby="tvGuideTitle" aria-modal="true" id="tvGuide" role="dialog">
+<div id="tvGuidePanel">
+<h2 id="tvGuideTitle">📺 MODO TV</h2>
+<p aria-live="polite" id="tvGuideStatus" role="status">🔴 Celular em pé: a TV recebe só uma faixa</p>
+<ol id="tvGuideSteps">
+<li><b>Ligue a rotação automática</b> do celular (deslize de cima para baixo e toque no ícone de girar a tela).</li>
+<li><b>Vire o celular deitado</b> e espere o aviso acima ficar <b>verde</b>. É a tela do celular que tem que deitar de verdade.</li>
+<li><b>Só então comece a espelhar</b> na TV. Se já estava espelhando, <b>pare e espelhe de novo</b> com ele deitado: espelhar em pé trava a imagem na faixa.</li>
+</ol>
+<p class="tvWarn" id="tvGuideWarn">⚠️ Para a TV, <b>não use o botão amarelo “Jogar na horizontal”</b>: ele gira o jogo só por dentro do celular em pé, e aí a TV mostra a imagem deitada numa faixa no meio. E <b>não adianta abrir pelo link no Google/Chrome</b>: a página do link não libera tela cheia nem controle, então as barras de cima e de baixo ficam e o controle não conecta. Dentro do aplicativo, o controle conecta.</p>
+<div class="btnRow">
+<button class="bigBtn green" id="btnTvGuideOk">Entendi — vou virar o celular</button>
+<button class="smallBtn" id="btnTvGuideExit">Sair do Modo TV</button>
+</div>
+</div>
+</div>
+</div>
+<!-- fora do #wrap de propósito: aparece mesmo se o giro sumir com o jogo -->
+<button aria-label="Se a tela ficou preta, jogar na horizontal sem girar" id="btnEmbedSide">⬛ Tela preta? Toque aqui</button>
+
+<script src="./game.js"></script></body></html>

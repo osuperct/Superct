@@ -559,6 +559,81 @@ export type Database = {
           },
         ]
       }
+      gosmao_partidas: {
+        Row: {
+          aluno_id: string
+          finalizada_em: string | null
+          id: string
+          iniciada_em: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          aluno_id: string
+          finalizada_em?: string | null
+          id?: string
+          iniciada_em?: string
+          user_id: string
+        }
+        Update: {
+          aluno_id?: string
+          finalizada_em?: string | null
+          id?: string
+          iniciada_em?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gosmao_partidas_aluno_id_fkey"
+            columns: ["aluno_id"]
+            isOneToOne: false
+            referencedRelation: "alunos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gosmao_recordes: {
+        Row: {
+          aluno_id: string
+          atualizado_em: string
+          danos: number
+          pontos: number
+          segundos: number
+          user_id: string
+          venceu: boolean
+          vidas: number
+        }
+        ComputedFields: never
+        Insert: {
+          aluno_id: string
+          atualizado_em?: string
+          danos: number
+          pontos: number
+          segundos: number
+          user_id: string
+          venceu: boolean
+          vidas: number
+        }
+        Update: {
+          aluno_id?: string
+          atualizado_em?: string
+          danos?: number
+          pontos?: number
+          segundos?: number
+          user_id?: string
+          venceu?: boolean
+          vidas?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gosmao_recordes_aluno_id_fkey"
+            columns: ["aluno_id"]
+            isOneToOne: true
+            referencedRelation: "alunos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lembretes_vencimento: {
         Row: {
           aluno_id: string
@@ -1424,6 +1499,27 @@ export type Database = {
       cor_da_nota: { Args: { _nota: number }; Returns: string }
       cpf_disponivel: { Args: { _cpf: string }; Returns: boolean }
       cron_token_valido: { Args: { _token: string }; Returns: boolean }
+      gosmao_finalizar: {
+        Args: {
+          p_danos: number
+          p_partida: string
+          p_segundos: number
+          p_venceu: boolean
+          p_vidas: number
+        }
+        Returns: number
+      }
+      gosmao_iniciar: { Args: { p_aluno: string }; Returns: string }
+      gosmao_ranking: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          aluno_id: string
+          meu: boolean
+          nome: string
+          pontos: number
+          venceu: boolean
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

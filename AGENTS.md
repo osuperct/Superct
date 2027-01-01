@@ -29,3 +29,4 @@
 - Holiday-camp prices, card links, banner copy and the on/off switch live in the single-row colonia_config table (public read, ADM write); the order RPC prices by Brasília date against promo_ate so scheduled price changes need no cron and cannot be bypassed by the browser.
 - Expose confirmed holiday-camp participants to teachers only through the role-checked colonia_participantes RPC (name, guardian, phone, days), so prices, receipts and unconfirmed orders stay ADM-only.
 - Keep the ADM holiday-camp balance in colonia_financeiro_adm: aggregate only confirmed orders in SQL, returning per-child paid totals and the overall total; never add amounts to the teacher participant RPC.
+- Keep the imported Gosmão game isolated in public/jogos/gosmao; its parent accepts same-origin, exact-frame lifecycle messages and registers student-owned results through authenticated RPCs, keeping credentials out of game messages and its ranking separate from Super Jogo.

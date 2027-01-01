@@ -5,6 +5,7 @@ import { HEROIS, heroiPorId, type HeroiId } from "@/data/herois";
 import logoVazada from "@/assets/super-ct-outline-white.png";
 import { VILOES } from "@/data/viloes";
 import RankingJogo from "@/components/RankingJogo";
+import JogoGosmao from "@/components/JogoGosmao";
 import { listarRanking, type LinhaRanking } from "@/lib/ranking";
 import {
   acordarAudio,
@@ -23,9 +24,9 @@ import {
 
 
 
-const TITLE = "Super Jogo — Fases e chefões do Super CT | Professor Tio Victor";
+const TITLE = "Super Jogo e Jogo do Gosmão — Super CT | Professor Tio Victor";
 const DESCRIPTION =
-  "Atravesse a academia do Super CT, pegue a medalha de bronze no fim do percurso e enfrente o chefão de cada fase com bolas de tênis e o super poder dos halteres.";
+  "Jogue o Gosmão em tela cheia com Kal-El e Miah e participe do ranking dos alunos. No Super Jogo, atravesse a academia e enfrente os chefões de cada fase.";
 
 export const Route = createFileRoute("/jogo")({
   head: () => ({
@@ -1981,6 +1982,8 @@ function JogoPage() {
           fase. Use o botão de poder para jogar bolas de tênis no chefão e junte 3 halteres para soltar a
           super bola.
         </p>
+
+        <JogoGosmao />
 
         <RankingJogo
           pontos={pontos}

@@ -17,5 +17,5 @@
 - [ ] Segundo telefone obrigatório diferente do principal nas novas matrículas.
 
 # Jogo do Gosmão
-- [ ] Adicionar à seção Jogo com abertura em tela cheia — aguarda arquivo ou novo link público; o link enviado informa que a página não está mais compartilhada.
-- [ ] Registrar a pontuação do aluno logado em ranking próprio — aguarda acesso ao jogo para verificar como obter e validar os resultados.
+- [x] Adicionar o Gosmão original à seção Jogo com abertura em tela cheia, mantendo o Super Jogo.
+- [x] Registrar resultados do aluno selecionado da conta aprovada em ranking próprio, guardar o melhor resultado e impedir duplicação da partida.

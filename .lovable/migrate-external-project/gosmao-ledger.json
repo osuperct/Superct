@@ -1,0 +1,44 @@
+[
+  {
+    "capability": "code",
+    "source": "HTML/CSS/JS do jogo compartilhado",
+    "outcome": "import",
+    "status": "verified",
+    "next_action": "Nenhuma; verificado na prévia."
+  },
+  {
+    "capability": "assets",
+    "source": "16 imagens e sons do jogo",
+    "outcome": "import",
+    "status": "verified",
+    "next_action": "Nenhuma; verificado na prévia."
+  },
+  {
+    "capability": "records",
+    "source": "Recordes, moedas e roupas somente na memória da sessão",
+    "outcome": "preserve",
+    "status": "not_applicable",
+    "next_action": "Não existem registros persistidos a importar"
+  },
+  {
+    "capability": "auth",
+    "source": "Sem autenticação própria no jogo",
+    "outcome": "integrate",
+    "status": "verified",
+    "next_action": "Nenhuma; verificado na prévia."
+  },
+  {
+    "capability": "ranking",
+    "source": "Envio externo desativado no original",
+    "outcome": "add",
+    "status": "verified",
+    "next_action": "Nenhuma; verificado na prévia."
+  },
+  {
+    "capability": "verification",
+    "source": "Jogo abre no link compartilhado",
+    "outcome": "test",
+    "status": "verified",
+    "next_action": "Publicar para disponibilizar no site. TV/controle físico não verificados no sandbox."
+  }
+]
