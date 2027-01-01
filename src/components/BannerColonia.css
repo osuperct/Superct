@@ -1,3 +1,7 @@
+.colonia-painel {height:180px;}
+.colonia-recorte {width:100%;max-width:520px;aspect-ratio:1/.53;margin-inline:auto;overflow:hidden;}
+.colonia-arte {display:block;}
+@media(min-width:640px){.colonia-painel{height:260px;}}
 .colonia-movimento .colonia-arte {animation:colonia-vida 5s ease-in-out infinite;transform-origin:center;}
 .colonia-movimento {animation:colonia-brilho 3s ease-in-out infinite;}
 @keyframes colonia-vida {0%,100%{transform:scale(1)}50%{transform:scale(1.025) rotate(.4deg)}}

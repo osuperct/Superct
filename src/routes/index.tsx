@@ -344,7 +344,8 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <PapaiNoel />
-      <nav className="fixed top-0 z-50 w-full border-b border-border bg-background/80 px-4 py-3 backdrop-blur-md">
+      <BannerColonia />
+      <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/80 py-3 pl-20 pr-4 backdrop-blur-md">
         <div className="mx-auto flex max-w-screen-md items-center justify-between">
           <div className="flex flex-col">
             <span className="font-display text-xl tracking-tighter text-primary">SUPER CT</span>
@@ -365,7 +366,7 @@ function Index() {
       </nav>
 
       <main className="mx-auto max-w-screen-md">
-        <section className="relative overflow-hidden px-6 pb-12 pt-24">
+        <section className="relative overflow-hidden px-6 pb-12 pt-8">
           <div className="absolute right-[-20px] top-20 rotate-12 opacity-20">
             <div className="animate-neon h-24 w-12 border-r-4 border-t-4 border-accent-red" />
           </div>
@@ -550,7 +551,6 @@ function Index() {
             </p>
           </div>
         </section>
-        <BannerColonia />
       </main>
 
       <footer className="border-t border-border bg-black px-6 pb-32 pt-12">
