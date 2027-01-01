@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Wallet, X } from 'lucide-react';
+import { Trash2, Wallet, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { brlColonia, diaColonia, linkWhatsAppColonia } from '@/lib/colonia';
@@ -58,6 +58,19 @@ export function ColoniaAdm() {
     },
     onError: () => toast.error('Não foi possível confirmar.'),
   });
+  const excluir = useMutation({
+    mutationFn: async (id: string) => {
+      const { data, error } = await supabase.from('colonia_pedidos').delete().eq('id', id).select('id');
+      if (error || !data?.length) throw new Error('Não foi possível excluir.');
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['colonia-pedidos'] });
+      void qc.invalidateQueries({ queryKey: ['colonia-participantes'] });
+      void qc.invalidateQueries({ queryKey: ['colonia-financeiro-adm'] });
+      toast.success('Pedido excluído.');
+    },
+    onError: () => toast.error('Não foi possível excluir o pedido.'),
+  });
   async function ver(caminho: string) {
     const { data, error } = await supabase.storage.from('colonia-comprovantes').createSignedUrl(caminho, 120);
     if (error || !data) { toast.error('Não foi possível abrir o comprovante.'); return; }
@@ -104,7 +117,16 @@ export function ColoniaAdm() {
                       <WhatsAppIcon /> WHATSAPP
                     </a>
                   )}
-                  {p.status !== 'confirmado' && <button disabled={confirmar.isPending} onClick={() => { if (window.confirm('O pagamento foi conferido e a vaga está disponível?')) confirmar.mutate(p.id); }} className="rounded-lg bg-primary px-3 py-2 text-xs text-primary-foreground">CONFIRMAR VAGA</button>}
+                  {p.status !== 'confirmado' && <button disabled={confirmar.isPending || excluir.isPending} onClick={() => { if (window.confirm('O pagamento foi conferido e a vaga está disponível?')) confirmar.mutate(p.id); }} className="rounded-lg bg-primary px-3 py-2 text-xs text-primary-foreground">CONFIRMAR VAGA</button>}
+                  <button
+                    type="button"
+                    disabled={excluir.isPending || confirmar.isPending}
+                    aria-label={`Excluir pedido de ${p.nome_crianca}`}
+                    onClick={() => { if (window.confirm(`Excluir o pedido de ${p.nome_crianca}? Essa ação não pode ser desfeita.`)) excluir.mutate(p.id); }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-destructive/60 px-3 py-2 text-xs text-destructive hover:bg-destructive/10"
+                  >
+                    <Trash2 className="size-3.5" /> {excluir.isPending ? 'EXCLUINDO…' : 'EXCLUIR'}
+                  </button>
                 </div>
               </div>
             ))}

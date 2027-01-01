@@ -183,6 +183,20 @@
       "when": 1798771349283,
       "tag": "0025_colonia_financeiro_adm",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1798771978192,
+      "tag": "0026_colonia_excluir_pedidos_adm",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1798771990803,
+      "tag": "0027_colonia_excluir_pedidos_adm_initplan",
+      "breakpoints": true
     }
   ]
 }
