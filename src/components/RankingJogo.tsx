@@ -94,10 +94,10 @@ export default function RankingJogo({ pontos, fase, fim, onApelidoSalvo }: Props
       minhaPosicao > 0 && apelido
         ? `\n\nEu (${apelido}) estou em ${minhaPosicao}º lugar!`
         : "";
-    const texto = `🏆 Ranking do Super Jogo — Super CT\n\n${topo}${meu}\n\nJogue você também: ${window.location.origin}/jogo`;
+    const texto = `🏆 Ranking do Heróis em ação — Super CT\n\n${topo}${meu}\n\nJogue você também: ${window.location.origin}/jogo`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Ranking do Super Jogo — Super CT", text: texto });
+        await navigator.share({ title: "Ranking do Heróis em ação — Super CT", text: texto });
         return;
       }
       await navigator.clipboard.writeText(texto);

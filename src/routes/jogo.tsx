@@ -25,9 +25,9 @@ import {
 
 
 
-const TITLE = "Super Jogo e Jogo do Gosmão — Super CT | Professor Tio Victor";
+const TITLE = "Heróis em ação e Jogo do Gosmão — Super CT | Professor Tio Victor";
 const DESCRIPTION =
-  "Jogue o Gosmão em tela cheia com Kal-El e Miah e participe do ranking dos alunos. No Super Jogo, atravesse a academia e enfrente os chefões de cada fase.";
+  "Jogue o Gosmão em tela cheia com Kal-El e Miah e participe do ranking dos alunos. No Heróis em ação, atravesse a academia e enfrente os chefões de cada fase.";
 
 export const Route = createFileRoute("/jogo")({
   head: () => ({
@@ -537,29 +537,29 @@ function JogoPage() {
 
   return <div className="min-h-screen bg-background pl-16 text-foreground">
     <main className="mx-auto max-w-screen-md px-4 py-8">
-      <h1 className="font-display text-4xl uppercase leading-none tracking-tighter">SUPER <span className="text-primary italic">JOGO</span></h1>
-      <section className="my-6 overflow-hidden rounded-2xl border border-primary/40 bg-card" aria-label="Super Jogo">
+      <h1 className="font-display text-4xl uppercase leading-none tracking-tighter">HERÓIS <span className="text-primary italic">EM AÇÃO</span></h1>
+      <section className="my-6 overflow-hidden rounded-2xl border border-primary/40 bg-card" aria-label="Heróis em ação">
         <div className="relative flex aspect-[3/2] items-end justify-center gap-2 overflow-hidden bg-linear-to-b from-primary/20 via-background to-card px-4 pb-6" aria-hidden="true">
-          <div className="absolute inset-x-0 top-6 text-center font-display text-xl text-primary sm:text-3xl">HERÓIS DO SUPER CT</div>
+          <div className="absolute inset-x-0 top-6 text-center font-display text-xl text-primary sm:text-3xl">HERÓIS EM AÇÃO</div>
           {HEROIS.map(h => <img key={h.id} src={h.medalha} alt="" width={512} height={768} className="h-[75%] min-w-0 w-[42%] object-contain" />)}
           <div className="absolute inset-x-0 bottom-0 h-2 bg-primary/60" />
         </div>
         <div className="space-y-3 p-4 sm:p-5">
-          <h2 className="font-display text-2xl text-primary">SUPER JOGO</h2>
+          <h2 className="font-display text-2xl text-primary">HERÓIS EM AÇÃO</h2>
           <p className="text-sm text-muted-foreground">Atravesse a academia, pegue a medalha de bronze suspensa no fim do percurso e encare o chefão da fase. Use o botão de poder para jogar bolas de tênis no chefão e junte 3 halteres para soltar a super bola.</p>
           <p className="text-sm text-muted-foreground">Escolha seu herói e jogue em tela cheia com o joystick e os botões de pulo e poder, ou pelo teclado.</p>
-          <button type="button" disabled={!hidratado} onClick={() => { telaCheia(); setAberto(true); }} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 font-display text-primary-foreground disabled:opacity-50"><Gamepad2 className="size-5" /> JOGAR SUPER JOGO</button>
+          <button type="button" disabled={!hidratado} onClick={() => { telaCheia(); setAberto(true); }} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 font-display text-primary-foreground disabled:opacity-50"><Gamepad2 className="size-5" /> JOGAR HERÓIS EM AÇÃO</button>
         </div>
       </section>
       <JogoGosmao />
       <Dialog open={aberto} onOpenChange={mudarAberto}>
         <DialogContent showCloseButton={false} className="fixed inset-0 z-[100] flex h-dvh w-screen max-w-none translate-x-0 translate-y-0 animate-none flex-col gap-0 rounded-none border-0 p-0 sm:rounded-none" style={{ left: 0, top: 0, transform: "none", animation: "none" }}>
           <div className="flex min-h-12 shrink-0 items-center gap-2 border-b border-border px-3 py-1">
-            <DialogTitle className="min-w-0 flex-1 truncate font-display text-sm text-primary">SUPER JOGO</DialogTitle>
-            <button type="button" onClick={telaCheia} aria-label="Ativar tela cheia do Super Jogo" className="rounded-lg p-2 text-primary"><Maximize className="size-5" /></button>
-            <button type="button" onClick={() => mudarAberto(false)} aria-label="Fechar Super Jogo" className="rounded-lg p-2"><X className="size-5" /></button>
+            <DialogTitle className="min-w-0 flex-1 truncate font-display text-sm text-primary">HERÓIS EM AÇÃO</DialogTitle>
+            <button type="button" onClick={telaCheia} aria-label="Ativar tela cheia do Heróis em ação" className="rounded-lg p-2 text-primary"><Maximize className="size-5" /></button>
+            <button type="button" onClick={() => mudarAberto(false)} aria-label="Fechar Heróis em ação" className="rounded-lg p-2"><X className="size-5" /></button>
           </div>
-          <DialogDescription className="sr-only">Super Jogo em tela cheia com joystick, pulo e poder. Feche para voltar à lista de jogos.</DialogDescription>
+          <DialogDescription className="sr-only">Heróis em ação em tela cheia com joystick, pulo e poder. Feche para voltar à lista de jogos.</DialogDescription>
           <div className="min-h-0 flex-1 overflow-y-auto"><SuperJogo /></div>
         </DialogContent>
       </Dialog>
@@ -2907,7 +2907,7 @@ function Joystick({ onChange }: { onChange: (v: { x: number; y: number }) => voi
     <div
       ref={baseRef}
       role="group"
-      aria-label="Joystick do Super Jogo"
+      aria-label="Joystick do Heróis em ação"
       className="relative flex h-28 w-28 select-none touch-none items-center justify-center rounded-full border-2 border-border bg-card/80 shadow-inner"
       onPointerDown={(e) => {
         if (!baseRef.current) return;
