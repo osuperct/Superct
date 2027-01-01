@@ -1,4 +1,9 @@
-.colonia-painel {height:180px;}
+.colonia-painel {height:210px;scroll-snap-align:start;}
+.colonia-slides {scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;}
+.colonia-slides::-webkit-scrollbar {display:none;}
+body:has(.colonia-banner) .super-side-rail {top:var(--colonia-rail-top,244px);transform:none;translate:none;max-height:calc(100dvh - var(--colonia-rail-top,244px) - 12px);overflow-y:auto;scrollbar-width:none;}
+.colonia-comprar {animation:colonia-compra-pulso 1.8s ease-in-out infinite;}
+@keyframes colonia-compra-pulso {0%,100%{filter:brightness(1);box-shadow:0 0 12px color-mix(in srgb,var(--primary) 60%,transparent)}50%{filter:brightness(1.2);box-shadow:0 0 28px color-mix(in srgb,var(--primary) 90%,transparent)}}
 .colonia-recorte {width:100%;max-width:520px;aspect-ratio:1/.53;margin-inline:auto;overflow:hidden;}
 .colonia-arte {display:block;}
 @media(min-width:640px){.colonia-painel{height:260px;}}
@@ -6,4 +11,4 @@
 .colonia-movimento {animation:colonia-brilho 3s ease-in-out infinite;}
 @keyframes colonia-vida {0%,100%{transform:scale(1)}50%{transform:scale(1.025) rotate(.4deg)}}
 @keyframes colonia-brilho {0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 24px color-mix(in srgb,var(--primary) 35%,transparent)}}
-@media(prefers-reduced-motion:reduce){.colonia-movimento,.colonia-movimento .colonia-arte{animation:none}}
+@media(prefers-reduced-motion:reduce){.colonia-movimento,.colonia-movimento .colonia-arte,.colonia-comprar{animation:none}}
