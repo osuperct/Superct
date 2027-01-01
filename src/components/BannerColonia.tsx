@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Ticket } from 'lucide-react';
 import arte from '@/assets/colonia-ingressos-2027.png.asset.json';
@@ -9,24 +9,6 @@ import './BannerColonia.css';
 export function BannerColonia() {
   const banner=useRef<HTMLElement>(null);
   const slides=useRef<HTMLDivElement>(null);
-  const [playing,setPlaying]=useState(false);
-  useEffect(()=>{
-    const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPlaying(!preference.matches);
-    const stop=()=>{if(preference.matches)setPlaying(false);};
-    preference.addEventListener('change',stop);
-    return ()=>preference.removeEventListener('change',stop);
-  },[]);
-  useEffect(()=>{
-    if(!playing)return;
-    const timer=window.setInterval(()=>{
-      const element=slides.current;
-      if(!element || document.hidden)return;
-      const next=element.scrollLeft>element.clientWidth/2 ? 0 : element.clientWidth;
-      element.scrollTo({left:next,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-    },3000);
-    return ()=>window.clearInterval(timer);
-  },[playing]);
   useEffect(()=>{
     const atualizar=()=>document.documentElement.style.setProperty('--colonia-rail-top',`${Math.max(64,(banner.current?.getBoundingClientRect().bottom ?? 0)+8)}px`);
     atualizar();
@@ -37,8 +19,7 @@ export function BannerColonia() {
   },[]);
   return <section ref={banner} aria-label="Colônia de férias 2027" className="pb-3 pt-3">
     <div className="colonia-banner relative overflow-hidden border-y border-primary/60 bg-card">
-      <button type="button" className="absolute left-1/2 top-1 z-10 -translate-x-1/2 rounded border border-primary/50 bg-background/95 px-2 py-1 text-[10px] text-primary" onClick={()=>setPlaying(value=>!value)}>{playing?'Pausar troca':'Retomar troca'}</button>
-      <div ref={slides} aria-label="Imagens da colônia — deslize para o lado" role="region" tabIndex={0} onPointerDown={()=>setPlaying(false)} onKeyDown={()=>setPlaying(false)} className="colonia-slides flex overflow-x-auto">
+      <div ref={slides} aria-label="Imagens da colônia — deslize para o lado" role="region" tabIndex={0} className="colonia-slides flex overflow-x-auto">
         <div className="colonia-painel relative min-w-0 shrink-0 basis-full overflow-hidden">
           <div className="colonia-recorte"><img src={assetUrl(arte)} alt="Colônia de férias Super CT — Edição Heróis 2027, com nossos personagens" width={1024} height={1024} fetchPriority="high" className="colonia-arte w-full" /></div>
           <p className="absolute inset-x-3 bottom-[63px] mx-auto w-fit rounded-md border border-primary bg-background/95 px-2 py-0.5 text-center font-display text-[11px] leading-tight text-primary sm:text-sm">11 A 22 DE JANEIRO — 13:00 ÀS 17:00</p>
