@@ -111,7 +111,7 @@ export default function JogoGosmao() {
     <Dialog open={rankingAberto} onOpenChange={setRankingAberto}>
       <DialogContent showCloseButton={false} className="z-[100] max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-xl">
         <div className="flex items-center gap-2"><DialogTitle className="flex-1 font-display text-primary">RANKING DO GOSMÃO</DialogTitle><button type="button" onClick={() => setRankingAberto(false)} aria-label="Fechar ranking do Gosmão" className="p-2"><X className="size-5" /></button></div>
-        <DialogDescription>Melhores pontuações dos alunos no Jogo do Gosmão. Este ranking é separado do Heróis em ação.</DialogDescription>
+        <DialogDescription>Melhores pontuações dos alunos no Jogo do Gosmão. Este ranking é separado do Heróis no CT.</DialogDescription>
         {!conta.data?.userId ? <p className="text-sm"><Link to="/conta" className="text-primary underline">Entre na conta</Link> para ver o ranking dos alunos.</p> : <>
           {ranking.isPending && <p>Carregando ranking…</p>}
           {ranking.isError && <p role="alert">Não foi possível carregar o ranking. Sua conta precisa estar aprovada. <button type="button" onClick={() => void ranking.refetch()} className="underline">Tentar novamente</button></p>}
