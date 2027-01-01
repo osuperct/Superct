@@ -21,7 +21,11 @@ describe('ingressos da colônia',()=>{
     expect(pacotesColonia(COLONIA_PADRAO,PROMO).map(p=>p.link)).toEqual(['https://checkout.infinitepay.io/super_ct/gKKzZ6a3fu','https://checkout.infinitepay.io/super_ct/5tTthf9a90','https://checkout.infinitepay.io/super_ct/opcKIB4U6U']);
   });
   it('depois da promoção, não reaproveita os links dos valores antigos',()=>{
-    expect(pacotesColonia(COLONIA_PADRAO,DEPOIS).map(p=>p.link)).toEqual(['','','']);
+    expect(pacotesColonia(COLONIA_PADRAO,DEPOIS).map(p=>({valor:p.valor,link:p.link}))).toEqual([
+      {valor:70,link:'https://checkout.infinitepay.io/super_ct/KkNxsyzpqe'},
+      {valor:300,link:'https://checkout.infinitepay.io/super_ct/Bn7AzqPH3i'},
+      {valor:500,link:'https://checkout.infinitepay.io/super_ct/f1WkXrQmWV'},
+    ]);
     expect(pacotesColonia({...COLONIA_PADRAO,link_normal_5:'https://exemplo.com/novo'},DEPOIS)[1]?.link).toBe('https://exemplo.com/novo');
   });
   it('aceita pedido no cartão para cinco e dez dias',()=>{

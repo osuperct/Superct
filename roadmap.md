@@ -9,7 +9,7 @@
 - [x] Link do pacote de 5 ingressos R$250 configurado.
 - [x] Link do pacote de 10 ingressos R$400 configurado.
 - [x] Troca automática dos valores em 05/01 (R$70, R$300, R$500) e colônia editável/desativável na área APP.
-- [ ] Links de cartão dos novos valores (aguardando Victor enviar).
+- [x] Links de cartão dos novos valores R$70, R$300 e R$500 cadastrados para 05/01.
 
 # Solicitação anterior pendente
 - [ ] Segundo telefone obrigatório diferente do principal nas novas matrículas.

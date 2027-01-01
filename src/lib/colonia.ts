@@ -17,7 +17,7 @@ export const COLONIA_PADRAO: ColoniaConfig = {
   promo_1: 60, promo_5: 250, promo_10: 400,
   normal_1: 70, normal_5: 300, normal_10: 500,
   link_promo_1: 'https://checkout.infinitepay.io/super_ct/gKKzZ6a3fu', link_promo_5: 'https://checkout.infinitepay.io/super_ct/5tTthf9a90', link_promo_10: 'https://checkout.infinitepay.io/super_ct/opcKIB4U6U',
-  link_normal_1: '', link_normal_5: '', link_normal_10: '',
+  link_normal_1: 'https://checkout.infinitepay.io/super_ct/KkNxsyzpqe', link_normal_5: 'https://checkout.infinitepay.io/super_ct/Bn7AzqPH3i', link_normal_10: 'https://checkout.infinitepay.io/super_ct/f1WkXrQmWV',
   banner_data: '11 A 22 DE JANEIRO — 13:00 ÀS 17:00', banner_titulo: 'GARANTA A VAGA DA SUA CRIANÇA!', banner_frase: 'Brincadeiras, desafios e circuitos para ser SUPER!',
   compra_titulo: 'COLÔNIA DE FÉRIAS 2027', compra_subtitulo: 'Edição Heróis · 11 a 22 de janeiro · 13h às 17h', compra_aviso: 'Levar lanchinho. Rua Geraldo Marcolini, 1609.',
 };
