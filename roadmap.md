@@ -7,7 +7,7 @@
 - [ ] Envio automático ao WhatsApp: aguarda conexão cancelada pelo usuário.
 - [x] Link do avulso R$60 configurado.
 - [x] Link do pacote de 5 ingressos R$250 configurado.
-- [ ] Cartão do pacote de 10 dias: aguarda link.
+- [x] Link do pacote de 10 ingressos R$400 configurado.
 
 # Solicitação anterior pendente
 - [ ] Segundo telefone obrigatório diferente do principal nas novas matrículas.

@@ -1,7 +1,7 @@
 import { z } from "zod";
 export const DIAS_COLONIA = [11,12,13,14,15,18,19,20,21,22].map(d => `2027-01-${d}`);
 export const PACOTES_COLONIA = [{ quantidade: 1, valor: 60, desconto: 0, titulo: 'Avulso' }, { quantidade: 5, valor: 250, desconto: 50, titulo: '5 ingressos' }, { quantidade: 10, valor: 400, desconto: 200, titulo: '10 ingressos' }] as const;
-export const LINKS_COLONIA: Record<number, string> = { 1: 'https://checkout.infinitepay.io/super_ct/gKKzZ6a3fu', 5: 'https://checkout.infinitepay.io/super_ct/5tTthf9a90' };
+export const LINKS_COLONIA: Record<number, string> = { 1: 'https://checkout.infinitepay.io/super_ct/gKKzZ6a3fu', 5: 'https://checkout.infinitepay.io/super_ct/5tTthf9a90', 10: 'https://checkout.infinitepay.io/super_ct/opcKIB4U6U' };
 export const pedidoColoniaSchema = z.object({
   nome_responsavel: z.string().trim().min(2, 'Preencha o nome do responsável.').max(100),
   nome_crianca: z.string().trim().min(2, 'Preencha o nome da criança.').max(100),

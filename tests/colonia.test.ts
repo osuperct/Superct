@@ -2,6 +2,10 @@ import {describe,it,expect} from 'vitest';
 import {DIAS_COLONIA,LINKS_COLONIA,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
 const base={nome_responsavel:'Responsável teste',nome_crianca:'Criança teste',telefone:'35988887777',forma:'Pix',mime:'image/png'};
 describe('ingressos da colônia',()=>{
+  it('libera dez ingressos no cartão com o link informado',()=>{
+    expect(LINKS_COLONIA[10]).toBe('https://checkout.infinitepay.io/super_ct/opcKIB4U6U');
+    expect(pedidoColoniaSchema.safeParse({...base,forma:'Cartão',quantidade:10,dias:DIAS_COLONIA}).success).toBe(true);
+  });
   it('libera cinco ingressos no cartão com o link informado',()=>{
     expect(LINKS_COLONIA[5]).toBe('https://checkout.infinitepay.io/super_ct/5tTthf9a90');
     expect(pedidoColoniaSchema.safeParse({...base,forma:'Cartão',quantidade:5,dias:DIAS_COLONIA.slice(0,5)}).success).toBe(true);
