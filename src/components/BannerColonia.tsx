@@ -5,7 +5,7 @@ import { Pause, Play, Ticket } from 'lucide-react';
 import type { ColoniaConfig } from '@/lib/colonia';
 import { coloniaConfigQuery } from '@/lib/coloniaPedido';
 import arte from '@/assets/colonia-ingressos-2027.png.asset.json';
-import tituloArte from '@/assets/colonia-titulo-fiel-2027.png.asset.json';
+import tituloArte from '@/assets/colonia-logo-texto-transparente.png.asset.json';
 import kael from '@/assets/colonia-kael-uniforme.webp.asset.json';
 import miah from '@/assets/colonia-miah-uniforme.webp.asset.json';
 import { assetUrl } from '@/lib/assetUrl';
@@ -62,10 +62,10 @@ function BannerColoniaAtivo({ config }: { config: ColoniaConfig }) {
           <img src={assetUrl(kael)} alt="Kael apontando para o convite" width={490} height={720} fetchPriority="low" className="colonia-personagem colonia-personagem-esquerda" />
           <img src={assetUrl(miah)} alt="Miah apontando para o convite" width={490} height={720} fetchPriority="low" className="colonia-personagem colonia-personagem-direita" />
           <div className="colonia-convite-texto relative z-1 flex flex-col items-center gap-1">
-            <img src={assetUrl(tituloArte)} alt="Colônia de férias — Edição Heróis 2027" width={549} height={157} fetchPriority="low" className="colonia-titulo-arte" />
+            <img src={assetUrl(tituloArte)} alt="Super CT — Colônia de férias — Edição Heróis 2027" width={535} height={362} fetchPriority="low" className="colonia-titulo-arte" />
             {config.banner_data&&<span className="font-mono text-[9px] text-secondary sm:text-xs">{config.banner_data}</span>}
-            <h2 className="text-balance font-display text-[16px] leading-tight sm:text-3xl">{palavras.join(' ')} <span className="text-primary">{destaque}</span></h2>
-            {config.banner_frase&&<p className="text-[10px] text-muted-foreground sm:text-sm">{config.banner_frase}</p>}
+            <h2 className="text-balance font-display text-[14px] leading-tight sm:text-2xl">{palavras.join(' ')} <span className="text-primary">{destaque}</span></h2>
+            {config.banner_frase&&<p className="text-[9px] text-muted-foreground sm:text-xs">{config.banner_frase}</p>}
           </div>
         </div>
       </div>
