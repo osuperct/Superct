@@ -344,6 +344,52 @@ export type Database = {
           },
         ]
       }
+      colonia_pedidos: {
+        Row: {
+          comprovante: string | null
+          created_at: string
+          dias: string[]
+          forma: string
+          id: string
+          nome_crianca: string
+          nome_responsavel: string
+          quantidade: number
+          status: string
+          telefone: string
+          token_hash: string
+          valor: number
+        }
+        ComputedFields: never
+        Insert: {
+          comprovante?: string | null
+          created_at?: string
+          dias: string[]
+          forma: string
+          id?: string
+          nome_crianca: string
+          nome_responsavel: string
+          quantidade: number
+          status?: string
+          telefone: string
+          token_hash: string
+          valor: number
+        }
+        Update: {
+          comprovante?: string | null
+          created_at?: string
+          dias?: string[]
+          forma?: string
+          id?: string
+          nome_crianca?: string
+          nome_responsavel?: string
+          quantidade?: number
+          status?: string
+          telefone?: string
+          token_hash?: string
+          valor?: number
+        }
+        Relationships: []
+      }
       documentos: {
         Row: {
           aluno_id: string | null

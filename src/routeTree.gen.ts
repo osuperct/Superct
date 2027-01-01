@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdmRouteImport } from './routes/adm'
 import { Route as CalendarioRouteImport } from './routes/calendario'
+import { Route as ColoniaRouteImport } from './routes/colonia'
 import { Route as ContaRouteImport } from './routes/conta'
 import { Route as DemoAvaliacaoRouteImport } from './routes/demo-avaliacao'
 import { Route as FinanceiroRouteImport } from './routes/financeiro'
@@ -39,6 +40,11 @@ const AdmRoute = AdmRouteImport.update({
 const CalendarioRoute = CalendarioRouteImport.update({
   id: '/calendario',
   path: '/calendario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColoniaRoute = ColoniaRouteImport.update({
+  id: '/colonia',
+  path: '/colonia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContaRoute = ContaRouteImport.update({
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/adm': typeof AdmRoute
   '/calendario': typeof CalendarioRoute
+  '/colonia': typeof ColoniaRoute
   '/conta': typeof ContaRoute
   '/demo-avaliacao': typeof DemoAvaliacaoRoute
   '/financeiro': typeof FinanceiroRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/adm': typeof AdmRoute
   '/calendario': typeof CalendarioRoute
+  '/colonia': typeof ColoniaRoute
   '/conta': typeof ContaRoute
   '/demo-avaliacao': typeof DemoAvaliacaoRoute
   '/financeiro': typeof FinanceiroRoute
@@ -150,6 +158,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/adm': typeof AdmRoute
   '/calendario': typeof CalendarioRoute
+  '/colonia': typeof ColoniaRoute
   '/conta': typeof ContaRoute
   '/demo-avaliacao': typeof DemoAvaliacaoRoute
   '/financeiro': typeof FinanceiroRoute
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/'
     | '/adm'
     | '/calendario'
+    | '/colonia'
     | '/conta'
     | '/demo-avaliacao'
     | '/financeiro'
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/'
     | '/adm'
     | '/calendario'
+    | '/colonia'
     | '/conta'
     | '/demo-avaliacao'
     | '/financeiro'
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/'
     | '/adm'
     | '/calendario'
+    | '/colonia'
     | '/conta'
     | '/demo-avaliacao'
     | '/financeiro'
@@ -225,6 +237,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdmRoute: typeof AdmRoute
   CalendarioRoute: typeof CalendarioRoute
+  ColoniaRoute: typeof ColoniaRoute
   ContaRoute: typeof ContaRoute
   DemoAvaliacaoRoute: typeof DemoAvaliacaoRoute
   FinanceiroRoute: typeof FinanceiroRoute
@@ -261,6 +274,13 @@ declare module '@tanstack/react-router' {
       path: '/calendario'
       fullPath: '/calendario'
       preLoaderRoute: typeof CalendarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/colonia': {
+      id: '/colonia'
+      path: '/colonia'
+      fullPath: '/colonia'
+      preLoaderRoute: typeof ColoniaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/conta': {
@@ -361,6 +381,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdmRoute: AdmRoute,
   CalendarioRoute: CalendarioRoute,
+  ColoniaRoute: ColoniaRoute,
   ContaRoute: ContaRoute,
   DemoAvaliacaoRoute: DemoAvaliacaoRoute,
   FinanceiroRoute: FinanceiroRoute,

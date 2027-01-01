@@ -4,6 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { supabase } from "@/integrations/supabase/client";
 
+import { BannerColonia } from "@/components/BannerColonia";
 import { PapaiNoel } from "@/components/PapaiNoel";
 import { VideoShowcase, type VideoApp } from "@/components/VideoShowcase";
 import { GRUPO_QG, GRUPO_VIDEOS, gruposExtras, listarMidias, type Midia } from "@/lib/midias";
@@ -549,6 +550,7 @@ function Index() {
             </p>
           </div>
         </section>
+        <BannerColonia />
       </main>
 
       <footer className="border-t border-border bg-black px-6 pb-32 pt-12">

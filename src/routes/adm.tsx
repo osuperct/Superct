@@ -10,6 +10,7 @@ import { refMes } from "@/lib/mensalidade";
 import { AppMidias } from "@/components/AppMidias";
 import { ContratosAdm } from "@/components/ContratosAdm";
 import { ProdutosAdm } from "@/components/ProdutosAdm";
+import { ColoniaAdm } from "@/components/ColoniaAdm";
 import { PedidosAdm } from "@/components/PedidosAdm";
 import { PainelDia } from "@/components/PainelDia";
 import { BuscaAdm } from "@/components/BuscaAdm";
@@ -193,6 +194,7 @@ function AdmPage() {
       <AppMidias />
 
       <ProdutosAdm />
+      <ColoniaAdm />
       <div id="pedidos" className="scroll-mt-4"><PedidosAdm /></div>
 
 

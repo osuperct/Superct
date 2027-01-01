@@ -1,0 +1,5 @@
+.colonia-movimento .colonia-arte {animation:colonia-vida 5s ease-in-out infinite;transform-origin:center;}
+.colonia-movimento {animation:colonia-brilho 3s ease-in-out infinite;}
+@keyframes colonia-vida {0%,100%{transform:scale(1)}50%{transform:scale(1.025) rotate(.4deg)}}
+@keyframes colonia-brilho {0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 24px color-mix(in srgb,var(--primary) 35%,transparent)}}
+@media(prefers-reduced-motion:reduce){.colonia-movimento,.colonia-movimento .colonia-arte{animation:none}}
