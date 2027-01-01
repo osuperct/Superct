@@ -539,7 +539,7 @@ function JogoPage() {
 
   return <div className="min-h-screen bg-background pl-16 text-foreground">
     <main className="mx-auto max-w-screen-md px-4 py-8">
-      <h1 className="font-display text-4xl uppercase leading-none tracking-tighter">HERÓIS <span className="text-primary italic">NO CT</span></h1>
+      <h1 className="font-display text-4xl uppercase leading-none tracking-tighter">SUPER <span className="text-primary italic">JOGO</span></h1>
       <section className="my-6 overflow-hidden rounded-2xl border border-primary/40 bg-card" aria-label="Heróis no CT">
         <img src={assetUrl(capaHerois)} alt="Kal-El na corda e Miah escalando a parede na academia Super CT" width={960} height={768} fetchPriority="high" className="h-auto w-full" />
         <div className="space-y-3 p-4 sm:p-5">
