@@ -486,6 +486,20 @@
   .herois-palco { margin-top: 4px; }
 }
 
+.jogo-botao-iluminado:not(:disabled) {
+  animation: jogo-botao-brilho 2.4s ease-in-out infinite;
+}
+
+@keyframes jogo-botao-brilho {
+  0%, 100% {
+    box-shadow: 0 0 4px color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 18px color-mix(in srgb, var(--primary) 65%, transparent),
+      inset 0 0 0 2px color-mix(in srgb, var(--primary-foreground) 25%, transparent);
+  }
+}
+
 .jogo-card-iluminado {
   animation: jogo-card-brilho 3s ease-in-out infinite;
 }
@@ -502,6 +516,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .jogo-botao-iluminado:not(:disabled) {
+    animation: none;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 35%, transparent);
+  }
   .jogo-card-iluminado {
     animation: none;
     border-color: color-mix(in srgb, var(--primary) 65%, transparent);

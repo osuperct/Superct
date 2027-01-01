@@ -92,7 +92,7 @@ export default function JogoGosmao() {
         <p className="text-xs text-muted-foreground">Cada aluno tem seu próprio recorde. Só a melhor pontuação entra no ranking.</p>
       </div>}
       <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={!hidratado || conta.isPending} onClick={abrir} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 font-display text-primary-foreground disabled:opacity-50"><Gamepad2 className="size-5" /> JOGAR GOSMÃO</button>
+        <button type="button" disabled={!hidratado || conta.isPending} onClick={abrir} className="jogo-botao-iluminado inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 font-display text-primary-foreground disabled:opacity-50"><Gamepad2 className="size-5" /> JOGAR GOSMÃO</button>
         {mostraRanking && <button type="button" onClick={() => setRankingAberto(true)} className="inline-flex items-center gap-2 rounded-lg border border-primary/40 px-4 py-3 font-display text-primary"><Trophy className="size-5" /> RANKING DO GOSMÃO</button>}
       </div>
     </div>

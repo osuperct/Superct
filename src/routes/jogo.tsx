@@ -555,7 +555,7 @@ function JogoPage() {
           <h2 className="font-display text-2xl text-primary">HERÓIS NO CT</h2>
           <p className="text-sm text-muted-foreground">Atravesse a academia, pegue a medalha de bronze suspensa no fim do percurso e encare o chefão da fase. Use o botão de poder para jogar bolas de tênis no chefão e junte 3 halteres para soltar a super bola.</p>
           <p className="text-sm text-muted-foreground">Escolha seu herói e jogue em tela cheia com o joystick e os botões de pulo e poder, ou pelo teclado.</p>
-          <button type="button" disabled={!hidratado} onClick={() => { telaCheia(); setAberto(true); }} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 font-display text-primary-foreground disabled:opacity-50"><Gamepad2 className="size-5" /> JOGAR HERÓIS NO CT</button>
+          <button type="button" disabled={!hidratado} onClick={() => { telaCheia(); setAberto(true); }} className="jogo-botao-iluminado inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 font-display text-primary-foreground disabled:opacity-50"><Gamepad2 className="size-5" /> JOGAR HERÓIS NO CT</button>
         </div>
       </section>
       <JogoGosmao />
