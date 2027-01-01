@@ -6,10 +6,14 @@ import type { ColoniaConfig } from '@/lib/colonia';
 import { coloniaConfigQuery } from '@/lib/coloniaPedido';
 import arte from '@/assets/colonia-ingressos-2027.png.asset.json';
 import tituloArte from '@/assets/colonia-logo-texto-transparente.png.asset.json';
-import kael from '@/assets/colonia-kael-body-animado.webp.asset.json';
-import miah from '@/assets/colonia-miah-body-animado.webp.asset.json';
-import kaelBraco from '@/assets/colonia-kael-arm-animado.webp.asset.json';
-import miahBraco from '@/assets/colonia-miah-arm-animado.webp.asset.json';
+import kael from '@/assets/colonia-kael-body-gesto.webp.asset.json';
+import miah from '@/assets/colonia-miah-body-gesto.webp.asset.json';
+import kaelBraco from '@/assets/colonia-kael-arm-gesto.webp.asset.json';
+import miahBraco from '@/assets/colonia-miah-arm-gesto.webp.asset.json';
+import kaelMao from '@/assets/colonia-kael-hand-gesto.webp.asset.json';
+import kaelDedo from '@/assets/colonia-kael-finger-gesto.webp.asset.json';
+import miahMao from '@/assets/colonia-miah-hand-gesto.webp.asset.json';
+import miahDedo from '@/assets/colonia-miah-finger-gesto.webp.asset.json';
 import { assetUrl } from '@/lib/assetUrl';
 import './BannerColonia.css';
 export function BannerColonia() {
@@ -61,13 +65,26 @@ function BannerColoniaAtivo({ config }: { config: ColoniaConfig }) {
           {config.banner_data&&<p className="absolute inset-x-3 bottom-[63px] mx-auto w-fit rounded-md border border-primary bg-background/95 px-2 py-0.5 text-center font-display text-[11px] leading-tight text-primary sm:text-sm">{config.banner_data}</p>}
         </div>
         <div className="colonia-painel colonia-convite relative flex min-w-0 shrink-0 basis-full flex-col items-center justify-center gap-2 bg-background pb-16 pt-2 text-center">
-          <div role="img" aria-label="Kael sorrindo e apontando para o convite" className="colonia-personagem colonia-personagem-esquerda colonia-kael">
+          <div role="img" aria-label="Kael sorrindo e fazendo joia com os dedos" className="colonia-personagem colonia-personagem-esquerda colonia-kael">
             <img src={assetUrl(kael)} alt="" width={490} height={720} fetchPriority="low" />
-            <img src={assetUrl(kaelBraco)} alt="" width={490} height={720} fetchPriority="low" className="colonia-braco" />
+            <div className="colonia-braco">
+              <img src={assetUrl(kaelBraco)} alt="" width={490} height={720} fetchPriority="low" />
+              <div className="colonia-mao">
+                <img src={assetUrl(kaelMao)} alt="" width={490} height={720} fetchPriority="low" />
+                <img src={assetUrl(kaelDedo)} alt="" width={490} height={720} fetchPriority="low" className="colonia-dedos" />
+              </div>
+            </div>
           </div>
           <div role="img" aria-label="Miah sorrindo e fazendo mini coração com os dedos" className="colonia-personagem colonia-personagem-direita colonia-miah">
             <img src={assetUrl(miah)} alt="" width={490} height={720} fetchPriority="low" />
-            <img src={assetUrl(miahBraco)} alt="" width={490} height={720} fetchPriority="low" className="colonia-braco" />
+            <div className="colonia-braco">
+              <img src={assetUrl(miahBraco)} alt="" width={490} height={720} fetchPriority="low" />
+              <div className="colonia-mao">
+                <img src={assetUrl(miahMao)} alt="" width={490} height={720} fetchPriority="low" />
+                <img src={assetUrl(miahDedo)} alt="" width={490} height={720} fetchPriority="low" className="colonia-dedos" />
+              </div>
+            </div>
+            <span aria-hidden="true" className="colonia-coracao">♥</span>
           </div>
           <div className="colonia-convite-texto relative z-1 flex flex-col items-center gap-1">
             <img src={assetUrl(tituloArte)} alt="Super CT — Colônia de férias — Edição Heróis 2027" width={535} height={362} fetchPriority="low" className="colonia-titulo-arte" />
