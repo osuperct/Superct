@@ -65,7 +65,7 @@ function ViloesPage() {
                   src={v.img}
                   alt={`${v.nome} — vilão do Super CT que representa ${v.poder}`}
                   loading="lazy"
-                  style={v.nome === "Gosmão" ? { aspectRatio: "686 / 906" } : undefined}
+                  style={v.nome === "Gosmão" ? { aspectRatio: "512 / 374" } : undefined}
                   className="h-auto w-full object-contain"
                 />
               </div>
