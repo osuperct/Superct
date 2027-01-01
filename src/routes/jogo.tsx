@@ -526,14 +526,23 @@ function JogoPage() {
   const hidratado = useHydrated();
   const [aberto, setAberto] = useState(false);
 
-  function telaCheia() {
-    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-      void document.documentElement.requestFullscreen().catch(() => {});
+  async function telaCheia() {
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+      }
+      const orientacao = screen.orientation as ScreenOrientation & { lock?: (orientation: "landscape") => Promise<void> };
+      if (window.matchMedia("(pointer: coarse)").matches && orientacao?.lock) {
+        await orientacao.lock("landscape");
+      }
+    } catch {
+      // Fullscreen dialog and manual device rotation remain available when locking is unsupported.
     }
   }
 
   function mudarAberto(valor: boolean) {
     setAberto(valor);
+    if (!valor) screen.orientation?.unlock?.();
     if (!valor && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
   }
 
@@ -552,7 +561,7 @@ function JogoPage() {
       <JogoGosmao />
       <Dialog open={aberto} onOpenChange={mudarAberto}>
         <DialogContent showCloseButton={false} className="fixed inset-0 z-[100] flex h-dvh w-screen max-w-none translate-x-0 translate-y-0 animate-none flex-col gap-0 rounded-none border-0 p-0 sm:rounded-none" style={{ left: 0, top: 0, transform: "none", animation: "none" }}>
-          <div className="flex min-h-12 shrink-0 items-center gap-2 border-b border-border px-3 py-1">
+          <div className="herois-cabecalho flex min-h-12 shrink-0 items-center gap-2 border-b border-border px-3 py-1">
             <DialogTitle className="min-w-0 flex-1 truncate font-display text-sm text-primary">HERÓIS NO CT</DialogTitle>
             <button type="button" onClick={telaCheia} aria-label="Ativar tela cheia do Heróis no CT" className="rounded-lg p-2 text-primary"><Maximize className="size-5" /></button>
             <button type="button" onClick={() => mudarAberto(false)} aria-label="Fechar Heróis no CT" className="rounded-lg p-2"><X className="size-5" /></button>
@@ -2020,8 +2029,8 @@ function SuperJogo() {
 
 
   return (
-    <div className="mx-auto max-w-5xl bg-background px-3 pb-6 text-foreground sm:px-6">
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-y-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+    <div className="herois-jogo mx-auto max-w-5xl bg-background px-3 pb-6 text-foreground sm:px-6">
+        <div className="herois-status mt-3 flex flex-wrap items-center justify-between gap-y-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
           <span>
             Fase <span className="text-primary">{fase}</span>/{TOTAL_FASES} • Pontos:{" "}
             <span className="text-primary">{pontos}</span>
@@ -2096,7 +2105,8 @@ function SuperJogo() {
 
         <div
           ref={palcoRef}
-          className="relative mt-3 overflow-hidden rounded-lg border border-border bg-black"
+          className="herois-palco relative mt-3 overflow-hidden rounded-lg border border-border bg-black"
+          data-testid="herois-palco"
           style={{ height: ALTURA_CENA }}
         >
           {/* teto com neon (cor muda por fase) */}

@@ -478,3 +478,10 @@
 @utility animate-fogo-lava {
   animation: fogoSobe 1.4s ease-out forwards;
 }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .herois-cabecalho { min-height: 40px; height: 40px; }
+  .herois-jogo { max-width: none; padding-inline: max(12px, env(safe-area-inset-left)); }
+  .herois-status { margin-top: 4px; gap: 4px; }
+  .herois-palco { margin-top: 4px; }
+}
