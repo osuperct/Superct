@@ -25,4 +25,4 @@
 - Payment receipts are documentos rows with tipo "comprovante"; ADM confirms via pagamento_conferido_em so they never count as contracts.
 - Targeted notices use avisos.alunos_destino (null = everyone), enforced by RLS so other families cannot read them.
 
-- Keep holiday-camp orders separate from monthly fees, with server-priced submissions and private receipt uploads; only ADM confirms places.
+- Keep holiday-camp orders separate from monthly fees, with server-priced submissions and private receipt uploads; only ADM confirms places; create and finish them through anon-callable database RPCs from the browser (no service key), because the external host lacks private server env vars.

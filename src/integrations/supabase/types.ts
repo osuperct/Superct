@@ -1312,6 +1312,23 @@ export type Database = {
           user_id: string
         }[]
       }
+      colonia_concluir_pedido: {
+        Args: { _id: string; _token: string }
+        Returns: string
+      }
+      colonia_criar_pedido: {
+        Args: {
+          _dias: string[]
+          _forma: string
+          _mime?: string
+          _nome_crianca: string
+          _nome_responsavel: string
+          _quantidade: number
+          _telefone: string
+        }
+        Returns: Json
+      }
+      colonia_upload_permitido: { Args: { _nome: string }; Returns: boolean }
       conquista_comportamento: { Args: { _criterio: string }; Returns: string }
       conquista_desempenho: { Args: { _criterio: string }; Returns: string }
       cor_da_nota: { Args: { _nota: number }; Returns: string }

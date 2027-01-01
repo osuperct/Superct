@@ -1,12 +1,11 @@
 import { useRef, useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useServerFn } from '@tanstack/react-start';
 import { useMutation } from '@tanstack/react-query';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { Calendar } from '@/components/ui/calendar';
 import { supabase } from '@/integrations/supabase/client';
-import { iniciarPedidoColonia, concluirPedidoColonia } from '@/lib/colonia.functions';
+import { criarPedidoColonia, concluirPedidoColonia, type ReservaColonia } from '@/lib/coloniaPedido';
 import { DIAS_COLONIA, PACOTES_COLONIA, LINKS_COLONIA, brlColonia, pedidoColoniaSchema, valorColonia } from '@/lib/colonia';
 import arte from '@/assets/colonia-herois-2027.jpg.asset.json';
 import { assetUrl } from '@/lib/assetUrl';
@@ -15,19 +14,18 @@ const iso=(d:Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')
 function Colonia(){
   const [quantidade,setQuantidade]=useState<1|5|10>(1),[dias,setDias]=useState<Date[]>([]),[forma,setForma]=useState<'Pix'|'Cartão'>('Pix');
   const [nome,setNome]=useState(''),[crianca,setCrianca]=useState(''),[telefone,setTelefone]=useState(''),[file,setFile]=useState<File|null>(null),[resultado,setResultado]=useState<{id:string;link:string|null}|null>(null);
-  const reserva=useRef<Awaited<ReturnType<typeof iniciarPedidoColonia>>|null>(null);
-  const iniciar=useServerFn(iniciarPedidoColonia),concluir=useServerFn(concluirPedidoColonia);
+  const reserva=useRef<ReservaColonia|null>(null);
   const mutation=useMutation({mutationFn:async()=>{
     if(forma==='Pix' && (!file || file.size>5*1024*1024))throw new Error('Anexe um comprovante de até 5 MB.');
     const parsed=pedidoColoniaSchema.safeParse({nome_responsavel:nome,nome_crianca:crianca,telefone,quantidade,dias:dias.map(iso),forma,...(file&&forma==='Pix'?{mime:file.type}:{})});
     if(!parsed.success)throw new Error(parsed.error.issues[0]?.message ?? 'Confira os dados.');
-    const pedido=reserva.current ?? await iniciar({data:parsed.data});reserva.current=pedido;
-    if(forma==='Pix' && file && pedido.caminho && pedido.uploadToken){
-      const {error}=await supabase.storage.from('colonia-comprovantes').uploadToSignedUrl(pedido.caminho,pedido.uploadToken,file,{contentType:file.type});
+    const pedido=reserva.current ?? await criarPedidoColonia(parsed.data);reserva.current=pedido;
+    if(forma==='Pix' && file && pedido.caminho){
+      const {error}=await supabase.storage.from('colonia-comprovantes').upload(pedido.caminho,file,{contentType:file.type});
       if(error && !/already exists|duplicate/i.test(error.message))throw new Error('Não foi possível enviar o comprovante. Tente novamente.');
-      await concluir({data:{id:pedido.id,token:pedido.token}});
+      await concluirPedidoColonia(pedido.id,pedido.token);
     }
-    return {id:pedido.id,link:pedido.link};
+    return {id:pedido.id,link:forma==='Cartão'?LINKS_COLONIA[quantidade]??null:null};
   },onSuccess:r=>setResultado(r),onError:e=>toast.error(e instanceof Error?e.message:'Não foi possível enviar o pedido.')});
   const locked=mutation.isPending || reserva.current!==null;
   function pacote(q:1|5|10){setQuantidade(q);setDias(q===10?DIAS_COLONIA.map(d=>new Date(`${d}T12:00:00`)):[]);}
