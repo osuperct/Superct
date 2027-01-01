@@ -6,9 +6,9 @@
 - [ ] Verificar escolhas, preços e telas no celular.
 - [ ] Envio automático ao WhatsApp: aguarda conexão cancelada pelo usuário.
 - [x] Link do avulso R$60 configurado.
-- [ ] Cartão dos pacotes de 5 e 10 dias: aguarda links.
+- [x] Link do pacote de 5 ingressos R$250 configurado.
+- [ ] Cartão do pacote de 10 dias: aguarda link.
 
 # Solicitação anterior pendente
 - [ ] Segundo telefone obrigatório diferente do principal nas novas matrículas.
 
-- Recebido link InfinitePay; confirmar pacote antes de ativar.

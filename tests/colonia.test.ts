@@ -1,7 +1,11 @@
 import {describe,it,expect} from 'vitest';
-import {DIAS_COLONIA,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
+import {DIAS_COLONIA,LINKS_COLONIA,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
 const base={nome_responsavel:'Responsável teste',nome_crianca:'Criança teste',telefone:'35988887777',forma:'Pix',mime:'image/png'};
 describe('ingressos da colônia',()=>{
+  it('libera cinco ingressos no cartão com o link informado',()=>{
+    expect(LINKS_COLONIA[5]).toBe('https://checkout.infinitepay.io/super_ct/5tTthf9a90');
+    expect(pedidoColoniaSchema.safeParse({...base,forma:'Cartão',quantidade:5,dias:DIAS_COLONIA.slice(0,5)}).success).toBe(true);
+  });
   it('avulso custa R$60',()=>expect(valorColonia(1)).toBe(60));
   it('cinco dias custam R$250 com R$50 de desconto',()=>{expect(valorColonia(5)).toBe(250);expect(5*60-valorColonia(5)).toBe(50);});
   it('dez dias custam R$400 com R$200 de desconto',()=>{expect(valorColonia(10)).toBe(400);expect(10*60-valorColonia(10)).toBe(200);});
