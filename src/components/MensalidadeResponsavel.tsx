@@ -153,6 +153,7 @@ function dataVencimento(referencia: string, dia: number) {
 }
 
 function situacao(m: Mensalidade, venc: string) {
+  if (m.ausente) return { texto: "AUSENTE — SEM COBRANÇA", cls: "bg-muted/40 text-muted-foreground border-border" };
   if (m.pago) return { texto: "EM DIA", cls: "bg-emerald-500/15 text-emerald-400 border-emerald-500/40" };
   if (hojeIso() > venc) return { texto: "EM ATRASO", cls: "bg-destructive/15 text-destructive border-destructive/40" };
   return { texto: "A VENCER", cls: "bg-primary/15 text-primary border-primary/40" };
@@ -181,7 +182,7 @@ export function MensalidadeResponsavel({
       const [{ data: m }, { data: f }] = await Promise.all([
         supabase
           .from("mensalidades")
-          .select("id, aluno_id, user_id, referencia, ativo, valor, pago, pago_em, forma")
+          .select("id, aluno_id, user_id, referencia, ativo, ausente, valor, pago, pago_em, forma")
           .eq("user_id", uid)
           .order("referencia", { ascending: false }),
         supabase
@@ -210,7 +211,7 @@ export function MensalidadeResponsavel({
   const temAtraso = alunos.some((al) => {
     const dia = diaVencimento(contratos[al.id]?.vencimento ?? "");
     return mens.some(
-      (m) => m.aluno_id === al.id && !m.pago && m.ativo && hojeIso() > dataVencimento(m.referencia, dia),
+      (m) => m.aluno_id === al.id && !m.pago && !m.ausente && m.ativo && hojeIso() > dataVencimento(m.referencia, dia),
     );
   });
 
@@ -224,7 +225,7 @@ export function MensalidadeResponsavel({
       alunos.map((al) => {
         const dia = diaVencimento(contratos[al.id]?.vencimento ?? "");
         const doAluno = mens.filter((m) => m.aluno_id === al.id);
-        const pend = doAluno.filter((m) => !m.pago && m.ativo).sort((a, b) => a.referencia.localeCompare(b.referencia));
+        const pend = doAluno.filter((m) => !m.pago && !m.ausente && m.ativo).sort((a, b) => a.referencia.localeCompare(b.referencia));
         const atual = pend[0] ?? doAluno.find((m) => m.referencia === mesAtual);
         const venc = dataVencimento(atual?.referencia ?? mesAtual, dia);
         return { nome: al.nome, situacao: atual ? situacao(atual, venc).texto : null, venc, valor: atual?.valor ?? null };
@@ -288,7 +289,7 @@ export function MensalidadeResponsavel({
             );
           }
 
-          const pendentes = doAluno.filter((m) => !m.pago && m.ativo).sort((a, b) => a.referencia.localeCompare(b.referencia));
+          const pendentes = doAluno.filter((m) => !m.pago && !m.ausente && m.ativo).sort((a, b) => a.referencia.localeCompare(b.referencia));
           const atual = pendentes[0] ?? doAluno.find((m) => m.referencia === mesAtual);
           const venc = atual ? dataVencimento(atual.referencia, dia) : dataVencimento(mesAtual, dia);
           const sit = atual ? situacao(atual, venc) : null;
@@ -316,7 +317,7 @@ export function MensalidadeResponsavel({
                 {atual && (
                   <div>
                     <dt className="text-muted-foreground">{mesExtensoRef(atual.referencia)}</dt>
-                    <dd>{formatarValor(atual.valor)}</dd>
+                    <dd>{atual.ausente ? "Sem cobrança" : formatarValor(atual.valor)}</dd>
                   </div>
                 )}
                 {sit && (
@@ -330,7 +331,7 @@ export function MensalidadeResponsavel({
                   </div>
                 )}
               </dl>
-              {atual && !atual.pago && (
+              {atual && !atual.pago && !atual.ausente && (
                 <button
                   onClick={() => setPagando(atual)}
                   className={`mt-3 w-full rounded-md bg-primary py-2 font-display text-xs text-primary-foreground ${sit?.texto === "EM ATRASO" ? "animate-urgent-blink motion-reduce:animate-none" : ""}`}

@@ -10,6 +10,7 @@ const COR: Record<string, string> = {
   "EM DIA": "text-emerald-400",
   "EM ATRASO": "text-destructive",
   "A VENCER": "text-primary",
+  "AUSENTE — SEM COBRANÇA": "text-muted-foreground",
 };
 
 export function ResumoResponsavel({
@@ -49,7 +50,7 @@ export function ResumoResponsavel({
             <span className="min-w-0">
               <span className="font-display">{m.nome.split(" ")[0]}</span>:{" "}
               <span className={`font-display ${COR[m.situacao ?? ""] ?? "text-muted-foreground"}`}>{m.situacao ?? "sem mensalidade lançada"}</span>
-              {m.situacao !== "EM DIA" && (
+              {m.situacao !== "EM DIA" && m.situacao !== "AUSENTE — SEM COBRANÇA" && (
                 <span className="text-muted-foreground"> · vence {formatarDataIso(m.venc)}{m.valor ? ` · ${formatarValor(m.valor)}` : ""}</span>
               )}
             </span>

@@ -660,6 +660,7 @@ export type Database = {
         Row: {
           aluno_id: string
           ativo: boolean
+          ausente: boolean
           created_at: string
           forma: string | null
           id: string
@@ -674,6 +675,7 @@ export type Database = {
         Insert: {
           aluno_id: string
           ativo?: boolean
+          ausente?: boolean
           created_at?: string
           forma?: string | null
           id?: string
@@ -687,6 +689,7 @@ export type Database = {
         Update: {
           aluno_id?: string
           ativo?: boolean
+          ausente?: boolean
           created_at?: string
           forma?: string | null
           id?: string
@@ -1528,6 +1531,10 @@ export type Database = {
         Returns: boolean
       }
       media_das_notas: { Args: { _notas: Json }; Returns: number }
+      mensalidade_marcar_ausencia: {
+        Args: { _aluno_id: string; _ausente: boolean; _referencia: string }
+        Returns: Json
+      }
       prof_criar_aluno: {
         Args: {
           _fisico?: boolean

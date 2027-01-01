@@ -1,7 +1,7 @@
 import type { Mensalidade } from "@/lib/mensalidade";
 import type { PlanoContrato } from "@/lib/planoContrato";
 
-export type StatusPagamento = "pago" | "pago com atraso" | "em atraso" | "a vencer";
+export type StatusPagamento = "pago" | "pago com atraso" | "em atraso" | "a vencer" | "ausente";
 
 /** Primeiro mês com histórico de pagamentos no sistema. */
 export const MES_INICIAL = "2026-09-01";
@@ -15,6 +15,7 @@ export function vencimentoIso(ref: string, vencimento: string | null | undefined
 }
 
 export function statusPagamento(m: Mensalidade | undefined, venc: string, hoje: string): StatusPagamento {
+  if (m?.ausente) return "ausente";
   if (m?.pago) return m.pago_em && m.pago_em > venc ? "pago com atraso" : "pago";
   return hoje > venc ? "em atraso" : "a vencer";
 }
@@ -43,7 +44,7 @@ export function atrasosDoAluno(
     if (d.getFullYear() * 12 + d.getMonth() > af! * 12 + mf! - 1) break;
     const ref = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`;
     const m = mensalidades.find((x) => x.aluno_id === alunoId && x.referencia === ref);
-    if (m && !m.ativo) continue;
+    if (m && (!m.ativo || m.ausente)) continue;
     if (!m && !plano) continue;
     if (!m && plano?.inicio && plano.inicio.slice(0, 7) > ref.slice(0, 7)) continue;
     const venc = vencimentoIso(ref, plano?.vencimento);

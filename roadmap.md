@@ -19,3 +19,7 @@
 # Jogo do Gosmão
 - [x] Adicionar o Gosmão original à seção Jogo com abertura em tela cheia, mantendo o Super Jogo.
 - [x] Registrar resultados do aluno selecionado da conta aprovada em ranking próprio, guardar o melhor resultado e impedir duplicação da partida.
+
+# Mensalidades por ausência
+- [ ] Botão Ausente na conferência mensal, sem cobrança no mês.
+- [ ] Bloqueio automático da conta do responsável após dois meses seguidos de ausência.

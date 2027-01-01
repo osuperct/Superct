@@ -31,11 +31,11 @@ export function ResumoFinanceiro({
       .map((a) => {
         const m = mensalidades.find((x) => x.aluno_id === a.id && x.referencia === ref);
         const plano = planoDe(a.id);
-        if ((m && !m.ativo) || (!m && !plano)) return null;
+        if ((m && !m.ativo && !m.ausente) || (!m && !plano)) return null;
         // Meses antes do início do contrato não entram no fechamento.
         if (!m && plano?.inicio && plano.inicio.slice(0, 7) > ref.slice(0, 7)) return null;
         const venc = vencimentoIso(ref, plano?.vencimento);
-        return { a, m, venc, status: statusPagamento(m, venc, hoje), valor: Number(m?.valor ?? plano?.valor ?? 0) };
+        return { a, m, venc, status: statusPagamento(m, venc, hoje), valor: m?.ausente ? 0 : Number(m?.valor ?? plano?.valor ?? 0) };
       })
       .filter((l): l is NonNullable<typeof l> => !!l);
 
@@ -90,6 +90,7 @@ export function ResumoFinanceiro({
       ["PAGOS COM ATRASO", linhas.filter((l) => l.status === "pago com atraso")],
       ["EM ATRASO", linhas.filter((l) => l.status === "em atraso")],
       ["A VENCER", linhas.filter((l) => l.status === "a vencer")],
+      ["AUSENTES (SEM COBRANÇA)", linhas.filter((l) => l.status === "ausente")],
     ];
     for (const [titulo, itens] of grupos) {
       if (itens.length === 0) continue;
@@ -111,7 +112,7 @@ export function ResumoFinanceiro({
       y += 4;
     }
     const pago = linhas.filter((l) => l.status.startsWith("pago")).reduce((s, l) => s + l.valor, 0);
-    const aberto = linhas.filter((l) => !l.status.startsWith("pago")).reduce((s, l) => s + l.valor, 0);
+    const aberto = linhas.filter((l) => !l.status.startsWith("pago") && l.status !== "ausente").reduce((s, l) => s + l.valor, 0);
     if (y > 270) { doc.addPage(); y = 18; }
     doc.setFontSize(11);
     doc.setFont("helvetica", "bold");

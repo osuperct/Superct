@@ -4,6 +4,7 @@ export type Mensalidade = {
   user_id: string;
   referencia: string;
   ativo: boolean;
+  ausente: boolean;
   valor: number | null;
   pago: boolean;
   pago_em: string | null;

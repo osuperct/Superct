@@ -204,6 +204,13 @@
       "when": 1798772744141,
       "tag": "0028_ranking_gosmao_alunos",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1798815008218,
+      "tag": "0029_mensalidades_ausencia_bloqueio",
+      "breakpoints": true
     }
   ]
 }

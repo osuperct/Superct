@@ -86,7 +86,7 @@ export function PainelDia() {
       const { data: atual } = await supabase.from("mensalidades").select("id").eq("aluno_id", c.aluno_id).eq("referencia", ref).maybeSingle();
       const pagoEm = c.created_at.slice(0, 10);
       const { error } = atual
-        ? await supabase.from("mensalidades").update({ pago: true, pago_em: pagoEm, forma: "Pix" }).eq("id", atual.id)
+        ? await supabase.from("mensalidades").update({ pago: true, pago_em: pagoEm, forma: "Pix", ausente: false }).eq("id", atual.id)
         : await supabase.from("mensalidades").insert({ aluno_id: c.aluno_id, user_id: c.user_id, referencia: ref, pago: true, pago_em: pagoEm, forma: "Pix" });
       if (error) { toast.error("Não foi possível marcar como pago."); return; }
     }

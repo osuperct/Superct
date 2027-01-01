@@ -99,7 +99,7 @@ function RelatoriosPage() {
     const [{ data: a }, { data: p }, { data: m }, { data: pr }] = await Promise.all([
       supabase.from("alunos").select("id, nome, idade, matricula, user_id, created_at").order("nome"),
       supabase.from("perfis").select("id, nome_responsavel, telefone, bloqueado_em"),
-      supabase.from("mensalidades").select("id, aluno_id, user_id, referencia, ativo, valor, pago, pago_em, forma"),
+      supabase.from("mensalidades").select("id, aluno_id, user_id, referencia, ativo, ausente, valor, pago, pago_em, forma"),
       supabase.from("presencas").select("id, aluno_id, user_id, dia").gte("dia", inicio).lte("dia", fim),
     ]);
     setAlunos((a ?? []) as Alu[]);
@@ -148,7 +148,7 @@ function RelatoriosPage() {
       };
     }
     if (id === "aberto") {
-      const lista = mensalidades.filter((m) => !m.pago && m.ativo && m.referencia >= mesRef);
+      const lista = mensalidades.filter((m) => !m.pago && !m.ausente && m.ativo && m.referencia >= mesRef);
       const total = lista.reduce((s, m) => s + (m.valor ?? 0), 0);
       return {
         titulo: "Mensalidades em aberto (mês vigente)",
@@ -163,7 +163,7 @@ function RelatoriosPage() {
       };
     }
     if (id === "atraso") {
-      const lista = mensalidades.filter((m) => !m.pago && m.ativo && m.referencia < mesRef);
+      const lista = mensalidades.filter((m) => !m.pago && !m.ausente && m.ativo && m.referencia < mesRef);
       const total = lista.reduce((s, m) => s + (m.valor ?? 0), 0);
       return {
         titulo: "Mensalidades em atraso (meses anteriores)",

@@ -86,7 +86,7 @@ function FinanceiroPage() {
       supabase.from("alunos").select("id, nome, matricula, user_id").order("nome"),
       supabase
         .from("mensalidades")
-        .select("id, aluno_id, user_id, referencia, ativo, valor, pago, pago_em, forma"),
+        .select("id, aluno_id, user_id, referencia, ativo, ausente, valor, pago, pago_em, forma"),
       supabase
         .from("fichas")
         .select("aluno_id, dados, created_at")

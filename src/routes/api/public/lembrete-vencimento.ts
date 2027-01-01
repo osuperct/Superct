@@ -24,7 +24,7 @@ async function executar(request: Request) {
     supabaseAdmin.from("perfis").select("id, aprovado, bloqueado_em"),
     supabaseAdmin.from("alunos").select("id, nome, user_id"),
     supabaseAdmin.from("fichas").select("aluno_id, dados, created_at").eq("tipo", "contrato").order("created_at", { ascending: false }),
-    supabaseAdmin.from("mensalidades").select("aluno_id, ativo, pago, valor").eq("referencia", ref),
+    supabaseAdmin.from("mensalidades").select("aluno_id, ativo, ausente, pago, valor").eq("referencia", ref),
   ]);
 
   const ativos = new Set((perfis ?? []).filter((p) => p.aprovado && !p.bloqueado_em).map((p) => p.id));
@@ -33,7 +33,7 @@ async function executar(request: Request) {
   for (const a of alunos ?? []) {
     if (!ativos.has(a.user_id)) continue;
     const m = (mens ?? []).find((x) => x.aluno_id === a.id);
-    if (m && (m.pago || !m.ativo)) continue;
+    if (m && (m.pago || !m.ativo || m.ausente)) continue;
     const ficha = (fichas ?? []).find((f) => f.aluno_id === a.id);
     if (!m && !ficha) continue;
     const plano = ficha ? planoDoContrato(a.id, (ficha.dados ?? {}) as Record<string, unknown>) : null;

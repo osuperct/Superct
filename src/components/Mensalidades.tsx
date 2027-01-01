@@ -1,6 +1,6 @@
 import { DatePicker } from "@/components/ui/datepicker";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { BellRing, ChevronDown, ChevronRight, ChevronUp, CircleDollarSign, CreditCard, TrendingUp, X } from "lucide-react";
+import { BellRing, ChevronDown, ChevronRight, ChevronUp, CircleDollarSign, CreditCard, TrendingUp, UserX, X } from "lucide-react";
 import { toast } from "sonner";
 import { RenovacoesAdm } from "@/components/RenovacoesAdm";
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -113,7 +113,7 @@ export function Mensalidades({
   const [todosAbertos, setTodosAbertos] = useState(false);
   const [listaVisivel, setListaVisivel] = useState(false);
   const [busca, setBusca] = useState("");
-  const [situacao, setSituacao] = useState<"todos" | "pagos" | "atraso" | "vencer">("todos");
+  const [situacao, setSituacao] = useState<"todos" | "pagos" | "atraso" | "vencer" | "ausente">("todos");
   const [formasMinimizado, setFormasMinimizado] = useState(true);
   const [filtroForma, setFiltroForma] = useState<"todas" | FormaContrato>("todas");
   const [projecaoMinimizada, setProjecaoMinimizada] = useState(true);
@@ -153,6 +153,7 @@ export function Mensalidades({
         pago: atual?.pago ?? false,
         pago_em: atual?.pago_em ?? null,
         forma: atual?.forma ?? null,
+        ausente: dados.pago ? false : (atual?.ausente ?? false),
         ...dados,
       },
       { onConflict: "aluno_id,referencia" },
@@ -168,11 +169,11 @@ export function Mensalidades({
   const ativosMes = ordenados.filter((a) => doMes(a.id)?.ativo ?? true);
   const recebido = ativosMes.reduce((s, a) => {
     const m = doMes(a.id);
-    return s + (m?.pago ? Number(m.valor ?? 0) : 0);
+    return s + (m?.pago && !m.ausente ? Number(m.valor ?? 0) : 0);
   }, 0);
   const aReceber = ativosMes.reduce((s, a) => {
     const m = doMes(a.id);
-    return s + (m && !m.pago ? Number(m.valor ?? 0) : m ? 0 : 0);
+    return s + (m && !m.pago && !m.ausente ? Number(m.valor ?? 0) : 0);
   }, 0);
 
 
@@ -185,11 +186,12 @@ export function Mensalidades({
   const diaHoje = new Date().getDate();
 
   /** pago | atraso (venceu e não pagou) | vencer */
-  const situacaoDoAluno = (a: Alu): "pago" | "atraso" | "vencer" => {
+  const situacaoDoAluno = (a: Alu): "pago" | "atraso" | "vencer" | "ausente" => {
     const m = doMes(a.id);
+    if (m?.ausente) return "ausente";
     if (m?.pago) return "pago";
     const temAtrasoAnterior = mensalidades.some(
-      (x) => x.aluno_id === a.id && x.ativo && !x.pago && x.referencia < mesAtual,
+      (x) => x.aluno_id === a.id && x.ativo && !x.pago && !x.ausente && x.referencia < mesAtual,
     );
     if (temAtrasoAnterior) return "atraso";
     const dia = Number(String(planoDoAluno(a.id)?.vencimento ?? "").replace(/\D+/g, ""));
@@ -204,6 +206,7 @@ export function Mensalidades({
       if (situacao === "pagos" && s !== "pago") return false;
       if (situacao === "atraso" && s !== "atraso") return false;
       if (situacao === "vencer" && s !== "vencer") return false;
+      if (situacao === "ausente" && s !== "ausente") return false;
     }
     if (!termo) return true;
     const resp = (responsaveis[a.user_id] ?? "").toLowerCase();
@@ -244,6 +247,7 @@ export function Mensalidades({
         const parcela = parcelaNoMes(plano, mesAtual);
         if (parcela.encerrado) continue;
         const m = mensalidades.find((x) => x.aluno_id === a.id && x.referencia === mesAtual);
+        if (m?.ausente) continue;
         const precisa = !m || Number(m.valor ?? 0) !== plano.valor || !m.ativo;
         const chave = `${a.id}:${mesAtual}:${plano.valor}`;
         if (!precisa || lancados.current.has(chave)) continue;
@@ -347,6 +351,7 @@ export function Mensalidades({
             <option value="pagos">Pagos</option>
             <option value="atraso">Em atraso</option>
             <option value="vencer">A vencer</option>
+            <option value="ausente">Ausentes</option>
           </select>
         </div>
         <p className="mt-1 font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
@@ -671,7 +676,7 @@ export function Mensalidades({
 
 function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: Alu[]; mensalidades: Mensalidade[]; planos: PlanoContrato[]; recarregar: () => void }) {
   const [mes, setMes] = useState(refMes());
-  const [filtro, setFiltro] = useState<"todos" | "atraso" | "pagos">("todos");
+  const [filtro, setFiltro] = useState<"todos" | "atraso" | "pagos" | "ausente">("todos");
   const [salvandoId, setSalvandoId] = useState<string | null>(null);
   const [dataPago, setDataPago] = useState<Record<string, string>>({});
   const [aberto, setAberto] = useState(false);
@@ -696,6 +701,7 @@ function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: 
         ativo: m?.ativo ?? true,
         valor: m?.valor ?? null,
         forma: pago ? (m?.forma ?? FORMAS[0]!) : null,
+        ausente: pago ? false : (m?.ausente ?? false),
         pago,
         pago_em: pago ? (dataPago[a.id] ?? m?.pago_em ?? hojeIso()) : null,
       },
@@ -705,6 +711,31 @@ function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: 
     if (error) {
       toast.error("Não foi possível salvar.");
       return;
+    }
+    recarregar();
+  }
+
+  async function marcarAusente(a: Alu, m: Mensalidade | undefined, ausente: boolean) {
+    setSalvandoId(a.id);
+    const { data, error } = await supabase.rpc("mensalidade_marcar_ausencia", {
+      _aluno_id: a.id,
+      _referencia: mes,
+      _ausente: ausente,
+    });
+    setSalvandoId(null);
+    if (error) {
+      toast.error("Não foi possível registrar a ausência.");
+      return;
+    }
+    const resultado = data as { ok?: boolean; erro?: string; consecutivas?: boolean } | null;
+    if (!resultado?.ok) {
+      toast.error(resultado?.erro ?? "Não foi possível registrar a ausência.");
+      return;
+    }
+    if (resultado.consecutivas) {
+      toast.warning("Duas ausências consecutivas: a conta do responsável foi bloqueada.");
+    } else {
+      toast.success(ausente ? "Mês ausente: nenhum valor será cobrado." : "Ausência removida.");
     }
     recarregar();
   }
@@ -724,7 +755,7 @@ function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: 
   const linhas = alunos
     .map((a) => {
       const m = mensalidades.find((x) => x.aluno_id === a.id && x.referencia === mes);
-      if (m && !m.ativo) return null;
+      if (m && !m.ativo && !m.ausente) return null;
       const plano = planos.find((p) => p.alunoId === a.id);
       if (!m && !plano) return null;
       // Meses anteriores ao início do contrato não contam como atraso.
@@ -733,10 +764,12 @@ function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: 
       const [ano, mm] = mes.split("-").map(Number);
       const ultimo = new Date(ano ?? 2026, mm ?? 1, 0).getDate();
       const venc = `${mes.slice(0, 8)}${String(Math.min(dia, ultimo)).padStart(2, "0")}`;
-      const status = m?.pago
-        ? m.pago_em && m.pago_em > venc ? "pago com atraso" : "pago"
-        : hoje > venc ? "em atraso" : "a vencer";
-      return { a, m, venc, status, valor: Number(m?.valor ?? plano?.valor ?? 0) };
+      const status = m?.ausente
+        ? "ausente"
+        : m?.pago
+          ? m.pago_em && m.pago_em > venc ? "pago com atraso" : "pago"
+          : hoje > venc ? "em atraso" : "a vencer";
+      return { a, m, venc, status, valor: m?.ausente ? 0 : Number(m?.valor ?? plano?.valor ?? 0) };
     })
     .filter((l): l is NonNullable<typeof l> => !!l)
     .filter((l) => !busca.trim() || normal(l.a.nome).includes(normal(busca.trim())))
@@ -775,14 +808,15 @@ function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: 
       </DialogClose>
       <div className="min-h-0 overflow-y-auto overscroll-contain p-4">
       <div className="mt-3 flex flex-wrap gap-2">
-        <select value={mes} onChange={(e) => setMes(e.target.value)} className="rounded-md border border-border bg-background px-2 py-1.5 text-sm">
+        <select aria-label="Mês da conferência" value={mes} onChange={(e) => setMes(e.target.value)} className="rounded-md border border-border bg-background px-2 py-1.5 text-sm">
           {meses.map((r) => <option key={r} value={r}>{mesExtensoRef(r)}</option>)}
         </select>
-        <select value={filtro} onChange={(e) => setFiltro(e.target.value as typeof filtro)} className="rounded-md border border-border bg-background px-2 py-1.5 text-sm">
+        <select aria-label="Filtrar situação da conferência" value={filtro} onChange={(e) => setFiltro(e.target.value as typeof filtro)} className="rounded-md border border-border bg-background px-2 py-1.5 text-sm">
           <option value="todos">Todos</option>
           <option value="pagos">Pagos</option>
           <option value="pago com atraso">Pagos com atraso</option>
           <option value="em atraso">Atrasados</option>
+          <option value="ausente">Ausentes</option>
         </select>
         <input
           type="search"
@@ -798,18 +832,18 @@ function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: 
       </p>
       <ul className="mt-3 space-y-1.5">
         {linhas.map((l) => (
-          <li key={l.a.id} className={`flex flex-col gap-2 rounded-md border px-3 py-2 text-xs sm:flex-row sm:items-center sm:justify-between ${l.status === "em atraso" ? "border-destructive/50 bg-destructive/5" : "border-border"}`}>
+          <li key={l.a.id} className={`flex flex-col gap-2 rounded-md border px-3 py-2 text-xs sm:flex-row sm:items-center sm:justify-between ${l.status === "em atraso" ? "border-destructive/50 bg-destructive/5" : l.status === "ausente" ? "border-primary/40 bg-primary/5" : "border-border"}`}>
             <span>
               {l.a.nome}
               <span className="block text-[10px] text-muted-foreground">
-                vence {formatarDataIso(l.venc)}{l.m?.pago ? ` • pago ${formatarDataIso(l.m.pago_em)}${l.m.forma ? ` (${l.m.forma})` : ""}` : ""}
+                {l.m?.ausente ? "sem cobrança neste mês" : <>vence {formatarDataIso(l.venc)}{l.m?.pago ? ` • pago ${formatarDataIso(l.m.pago_em)}${l.m.forma ? ` (${l.m.forma})` : ""}` : ""}</>}
               </span>
             </span>
             <span className="text-right">
-              <span className="block">{formatarValor(l.valor)}</span>
-              <span className={`font-mono text-[10px] uppercase tracking-widest ${l.status === "em atraso" ? "text-destructive" : l.status === "pago com atraso" ? "text-evaluation-orange" : l.status === "pago" ? "text-primary" : "text-muted-foreground"}`}>{l.status}</span>
+              <span className="block">{l.m?.ausente ? "SEM COBRANÇA" : formatarValor(l.valor)}</span>
+              <span className={`font-mono text-[10px] uppercase tracking-widest ${l.status === "em atraso" ? "text-destructive" : l.status === "pago com atraso" || l.status === "ausente" ? "text-evaluation-orange" : l.status === "pago" ? "text-primary" : "text-muted-foreground"}`}>{l.status}</span>
             </span>
-            <span className="flex shrink-0 items-center gap-1.5">
+            <span className="flex flex-wrap shrink-0 items-center gap-1.5">
               <input
                 type="date"
                 value={l.m?.pago ? (l.m.pago_em ?? "") : (dataPago[l.a.id] ?? hoje)}
@@ -828,7 +862,7 @@ function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: 
               />
               <button
                 type="button"
-                disabled={salvandoId === l.a.id}
+                disabled={salvandoId === l.a.id || l.m?.ausente}
                 onClick={() => void marcarPago(l.a, l.m, !(l.m?.pago ?? false))}
                 className={`rounded-md px-2 py-1 font-display text-[10px] tracking-tight ${
                   l.m?.pago
@@ -837,6 +871,19 @@ function ConferenciaMes({ alunos, mensalidades, planos, recarregar }: { alunos: 
                 }`}
               >
                 {salvandoId === l.a.id ? "SALVANDO…" : l.m?.pago ? "PAGO" : "MARCAR PAGO"}
+              </button>
+              <button
+                type="button"
+                disabled={salvandoId === l.a.id || (l.m?.pago && !l.m.ausente)}
+                onClick={() => void marcarAusente(l.a, l.m, !(l.m?.ausente ?? false))}
+                aria-label={l.m?.ausente ? `Remover ausência de ${l.a.nome}` : `Marcar ${l.a.nome} como ausente`}
+                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-display text-[10px] tracking-tight disabled:opacity-50 ${
+                  l.m?.ausente
+                    ? "bg-evaluation-orange text-background"
+                    : "border border-border text-muted-foreground"
+                }`}
+              >
+                <UserX className="size-3" /> {l.m?.ausente ? "REMOVER AUSÊNCIA" : "AUSENTE"}
               </button>
               {l.m?.pago && (
                 <button
