@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { ChevronUp, Heart, Medal, RotateCcw, Volume2, VolumeX, Zap } from "lucide-react";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
+import { ChevronUp, Gamepad2, Heart, Maximize, Medal, RotateCcw, Volume2, VolumeX, X, Zap } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { HEROIS, heroiPorId, type HeroiId } from "@/data/herois";
 import logoVazada from "@/assets/super-ct-outline-white.png";
 import { VILOES } from "@/data/viloes";
@@ -520,7 +521,56 @@ const chefaoTamanho = (fase: number) => 78 + fase * 4;
 
 
 function JogoPage() {
+  const hidratado = useHydrated();
+  const [aberto, setAberto] = useState(false);
+
+  function telaCheia() {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      void document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }
+
+  function mudarAberto(valor: boolean) {
+    setAberto(valor);
+    if (!valor && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+  }
+
+  return <div className="min-h-screen bg-background pl-16 text-foreground">
+    <main className="mx-auto max-w-screen-md px-4 py-8">
+      <h1 className="font-display text-4xl uppercase leading-none tracking-tighter">SUPER <span className="text-primary italic">JOGO</span></h1>
+      <section className="my-6 overflow-hidden rounded-2xl border border-primary/40 bg-card" aria-label="Super Jogo">
+        <div className="relative flex aspect-[3/2] items-end justify-center gap-2 overflow-hidden bg-linear-to-b from-primary/20 via-background to-card px-4 pb-6" aria-hidden="true">
+          <div className="absolute inset-x-0 top-6 text-center font-display text-xl text-primary sm:text-3xl">HERÓIS DO SUPER CT</div>
+          {HEROIS.map(h => <img key={h.id} src={h.medalha} alt="" width={512} height={768} className="h-[75%] min-w-0 w-[42%] object-contain" />)}
+          <div className="absolute inset-x-0 bottom-0 h-2 bg-primary/60" />
+        </div>
+        <div className="space-y-3 p-4 sm:p-5">
+          <h2 className="font-display text-2xl text-primary">SUPER JOGO</h2>
+          <p className="text-sm text-muted-foreground">Atravesse a academia, pegue a medalha de bronze suspensa no fim do percurso e encare o chefão da fase. Use o botão de poder para jogar bolas de tênis no chefão e junte 3 halteres para soltar a super bola.</p>
+          <p className="text-sm text-muted-foreground">Escolha seu herói e jogue em tela cheia com o joystick e os botões de pulo e poder, ou pelo teclado.</p>
+          <button type="button" disabled={!hidratado} onClick={() => { telaCheia(); setAberto(true); }} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 font-display text-primary-foreground disabled:opacity-50"><Gamepad2 className="size-5" /> JOGAR SUPER JOGO</button>
+        </div>
+      </section>
+      <JogoGosmao />
+      <Dialog open={aberto} onOpenChange={mudarAberto}>
+        <DialogContent showCloseButton={false} className="fixed inset-0 z-[100] flex h-dvh w-screen max-w-none translate-x-0 translate-y-0 animate-none flex-col gap-0 rounded-none border-0 p-0 sm:rounded-none" style={{ left: 0, top: 0, transform: "none", animation: "none" }}>
+          <div className="flex min-h-12 shrink-0 items-center gap-2 border-b border-border px-3 py-1">
+            <DialogTitle className="min-w-0 flex-1 truncate font-display text-sm text-primary">SUPER JOGO</DialogTitle>
+            <button type="button" onClick={telaCheia} aria-label="Ativar tela cheia do Super Jogo" className="rounded-lg p-2 text-primary"><Maximize className="size-5" /></button>
+            <button type="button" onClick={() => mudarAberto(false)} aria-label="Fechar Super Jogo" className="rounded-lg p-2"><X className="size-5" /></button>
+          </div>
+          <DialogDescription className="sr-only">Super Jogo em tela cheia com joystick, pulo e poder. Feche para voltar à lista de jogos.</DialogDescription>
+          <div className="min-h-0 flex-1 overflow-y-auto"><SuperJogo /></div>
+        </DialogContent>
+      </Dialog>
+    </main>
+  </div>;
+}
+
+function SuperJogo() {
   const palcoRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => () => { pararMusica(); pararMusicaVitoria(); }, []);
 
   const [heroX, setHeroX] = useState(60);
   const [heroY, setHeroY] = useState(0);
@@ -1972,29 +2022,8 @@ function JogoPage() {
 
 
   return (
-    <div className="min-h-screen bg-background pl-16 text-foreground">
-      <main className="mx-auto max-w-screen-md px-4 py-8">
-        <h1 className="font-display text-4xl uppercase leading-none tracking-tighter">
-          SUPER <span className="text-primary italic">JOGO</span>
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Atravesse a academia, pegue a medalha de bronze suspensa no fim do percurso e encare o chefão da
-          fase. Use o botão de poder para jogar bolas de tênis no chefão e junte 3 halteres para soltar a
-          super bola.
-        </p>
-
-        <JogoGosmao />
-
-        <RankingJogo
-          pontos={pontos}
-          fase={fase}
-          fim={fim}
-          onApelidoSalvo={() => {
-            palcoRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-          }}
-        />
-
-        <div className="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+    <div className="mx-auto max-w-5xl bg-background px-3 pb-6 text-foreground sm:px-6">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-y-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
           <span>
             Fase <span className="text-primary">{fase}</span>/{TOTAL_FASES} • Pontos:{" "}
             <span className="text-primary">{pontos}</span>
@@ -2832,7 +2861,14 @@ function JogoPage() {
           </p>
         </div>
 
-      </main>
+        <RankingJogo
+          pontos={pontos}
+          fase={fase}
+          fim={fim}
+          onApelidoSalvo={() => {
+            palcoRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }}
+        />
     </div>
   );
 }
@@ -2870,6 +2906,8 @@ function Joystick({ onChange }: { onChange: (v: { x: number; y: number }) => voi
   return (
     <div
       ref={baseRef}
+      role="group"
+      aria-label="Joystick do Super Jogo"
       className="relative flex h-28 w-28 select-none touch-none items-center justify-center rounded-full border-2 border-border bg-card/80 shadow-inner"
       onPointerDown={(e) => {
         if (!baseRef.current) return;
