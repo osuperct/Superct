@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {COLONIA_PADRAO,DIAS_COLONIA,financeiroColoniaSchema,hojeBrasilia,pacotesColonia,participantesColonia,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
+import {COLONIA_PADRAO,DIAS_COLONIA,financeiroColoniaSchema,hojeBrasilia,linkWhatsAppColonia,pacotesColonia,participantesColonia,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
 const base={nome_responsavel:'Responsável teste',nome_crianca:'Criança teste',telefone:'35988887777',forma:'Pix',mime:'image/png'};
 const PROMO='2027-01-04',DEPOIS='2027-01-05';
 describe('ingressos da colônia',()=>{
@@ -44,6 +44,17 @@ describe('ingressos da colônia',()=>{
     ]);
     expect(lista.map(p=>p.nome_crianca)).toEqual(['Ana Clara','Noah Benjamin']);
     expect(lista[1]?.dias).toEqual(['2027-01-11','2027-01-12','2027-01-20']);
+  });
+  it('WhatsApp usa o telefone do responsável e identifica a criança e os dias',()=>{
+    const link=linkWhatsAppColonia('(35) 99999-0000','Lana Souza','Noah Benjamin',['2027-01-11']);
+    expect(link.startsWith('https://wa.me/5535999990000?text=')).toBe(true);
+    const texto=decodeURIComponent(link.split('?text=')[1] ?? '');
+    expect(texto).toContain('Lana');
+    expect(texto).toContain('Noah Benjamin');
+    expect(texto).toContain('11/01');
+  });
+  it('não duplica o DDI 55 no telefone do WhatsApp',()=>{
+    expect(linkWhatsAppColonia('5535999990000','Lana Souza','Noah Benjamin',['2027-01-11'])).toContain('wa.me/5535999990000?text=');
   });
   it('balanço financeiro mantém o valor pago por criança e o total geral',()=>{
     const balanco=financeiroColoniaSchema.parse({

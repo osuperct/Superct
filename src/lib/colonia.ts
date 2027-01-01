@@ -46,6 +46,18 @@ export const pedidoColoniaSchema = z.object({
 export function valorColonia(q: number, c: ColoniaConfig = COLONIA_PADRAO, hoje: string = hojeBrasilia()) { const p = pacotesColonia(c, hoje).find(p => p.quantidade === q); if(!p) throw new Error('Pacote inválido.'); return p.valor; }
 export const brlColonia = (v: number) => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 
+/** Abre uma conversa manual com o responsável, sem enviar mensagem automaticamente. */
+export function linkWhatsAppColonia(telefone: string, responsavel: string, crianca: string, dias: string[]) {
+  let numero = telefone.replace(/\D/g, '');
+  if (!numero) return '';
+  if (numero.length === 10 || numero.length === 11) numero = `55${numero}`;
+  else if (numero.length === 8 || numero.length === 9) numero = `5535${numero}`;
+  const primeiro = responsavel.trim().split(/\s+/)[0] ?? '';
+  const diasTexto = dias.length ? ` Dias: ${dias.map(diaColonia).join(', ')}.` : '';
+  const texto = `Olá${primeiro ? `, ${primeiro}` : ''}! Aqui é do Super CT. Estou entrando em contato sobre o pedido da Colônia de Férias 2027 para ${crianca}.${diasTexto} Podemos confirmar os detalhes da vaga por aqui?`;
+  return `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+}
+
 export type ParticipanteColonia = { nome_crianca: string; nome_responsavel: string; telefone: string; dias: string[] };
 // O balanço é retornado somente pela função ADM; a lista do professor não recebe valores.
 export const financeiroColoniaSchema = z.object({
