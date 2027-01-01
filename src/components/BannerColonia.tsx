@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Ticket } from 'lucide-react';
 import arte from '@/assets/colonia-ingressos-2027.png.asset.json';
-import kael from '@/assets/colonia-kael-apontando.webp.asset.json';
-import miah from '@/assets/colonia-miah-apontando.webp.asset.json';
+import kael from '@/assets/colonia-kael-uniforme.webp.asset.json';
+import miah from '@/assets/colonia-miah-uniforme.webp.asset.json';
 import { assetUrl } from '@/lib/assetUrl';
 import './BannerColonia.css';
 export function BannerColonia() {
