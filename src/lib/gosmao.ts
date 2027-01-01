@@ -16,6 +16,10 @@ export function mensagemGosmao(data: unknown, origin: string, esperado: string, 
   return parsed.success ? parsed.data : null;
 }
 
+export function podeVerRankingGosmao(conta: { userId: string | null; alunos: readonly { id: string }[] } | undefined) {
+  return !!conta?.userId && conta.alunos.length > 0;
+}
+
 export const contaGosmaoQuery = queryOptions({
   queryKey: ['gosmao-conta'],
   queryFn: async () => {

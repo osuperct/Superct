@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Gamepad2, Maximize, Trophy, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { contaGosmaoQuery, finalizarGosmao, iniciarGosmao, mensagemGosmao, rankingGosmaoQuery } from '@/lib/gosmao';
+import { contaGosmaoQuery, finalizarGosmao, iniciarGosmao, mensagemGosmao, podeVerRankingGosmao, rankingGosmaoQuery } from '@/lib/gosmao';
 import capa from '@/assets/gosmao-capa-gosmao.webp.asset.json';
 import { assetUrl } from '@/lib/assetUrl';
 
@@ -21,7 +21,8 @@ export default function JogoGosmao() {
   const recebidos = useRef(new Set<string>());
   const alunoAtual = conta.data?.alunos.find(a => a.id === aluno)?.id ?? conta.data?.alunos[0]?.id;
   const participa = !!(conta.data?.aprovado && alunoAtual);
-  const ranking = useQuery({ ...rankingGosmaoQuery, enabled: rankingAberto && !!conta.data?.userId });
+  const mostraRanking = podeVerRankingGosmao(conta.data);
+  const ranking = useQuery({ ...rankingGosmaoQuery, enabled: rankingAberto && mostraRanking });
   const registrar = useMutation({
     mutationFn: async ({ partida, resultado }: { partida: Promise<string>; resultado: NonNullable<ReturnType<typeof mensagemGosmao>> }) => {
       if (resultado.type !== 'gosmao:resultado') throw new Error('Resultado inválido.');
@@ -90,10 +91,9 @@ export default function JogoGosmao() {
         <div className="flex flex-wrap gap-2">{conta.data.alunos.map(a => <button key={a.id} type="button" aria-pressed={a.id === alunoAtual} onClick={() => setAluno(a.id)} className={`rounded-lg border px-3 py-2 text-sm ${a.id === alunoAtual ? 'border-primary bg-primary text-primary-foreground' : 'border-border'}`}>{a.nome}</button>)}</div>
         <p className="text-xs text-muted-foreground">Cada aluno tem seu próprio recorde. Só a melhor pontuação entra no ranking.</p>
       </div>}
-      {!conta.isPending && !participa && <p className="text-sm text-muted-foreground">Você pode jogar livremente. Para entrar no ranking, <Link to="/conta" className="text-primary underline">entre com a conta do responsável</Link> e tenha um aluno em uma conta aprovada.</p>}
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={!hidratado || conta.isPending} onClick={abrir} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 font-display text-primary-foreground disabled:opacity-50"><Gamepad2 className="size-5" /> JOGAR GOSMÃO</button>
-        <button type="button" onClick={() => setRankingAberto(true)} className="inline-flex items-center gap-2 rounded-lg border border-primary/40 px-4 py-3 font-display text-primary"><Trophy className="size-5" /> RANKING DO GOSMÃO</button>
+        {mostraRanking && <button type="button" onClick={() => setRankingAberto(true)} className="inline-flex items-center gap-2 rounded-lg border border-primary/40 px-4 py-3 font-display text-primary"><Trophy className="size-5" /> RANKING DO GOSMÃO</button>}
       </div>
     </div>
     <Dialog open={aberto} onOpenChange={mudarAberto}>
@@ -108,7 +108,7 @@ export default function JogoGosmao() {
         <p role="status" className="shrink-0 border-t border-border px-3 py-1 text-xs text-muted-foreground">{aviso}</p>
       </DialogContent>
     </Dialog>
-    <Dialog open={rankingAberto} onOpenChange={setRankingAberto}>
+    <Dialog open={rankingAberto && mostraRanking} onOpenChange={setRankingAberto}>
       <DialogContent showCloseButton={false} className="z-[100] max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-xl">
         <div className="flex items-center gap-2"><DialogTitle className="flex-1 font-display text-primary">RANKING DO GOSMÃO</DialogTitle><button type="button" onClick={() => setRankingAberto(false)} aria-label="Fechar ranking do Gosmão" className="p-2"><X className="size-5" /></button></div>
         <DialogDescription>Melhores pontuações dos alunos no Jogo do Gosmão. Este ranking é separado do Heróis no CT.</DialogDescription>
