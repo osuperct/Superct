@@ -79,7 +79,7 @@ export default function JogoGosmao() {
     if (!valor && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
   }
 
-  return <section className="my-6 overflow-hidden rounded-2xl border border-primary/40 bg-card" aria-label="Jogo do Gosmão">
+  return <section className="jogo-card-iluminado my-6 overflow-hidden rounded-2xl border border-primary/40 bg-card" aria-label="Jogo do Gosmão">
     <img src={assetUrl(capa)} alt="Gosmão perseguindo Kal-El e Miah no circuito do Super CT" width={1536} height={1024} loading="lazy" className="aspect-[3/2] w-full object-cover" />
     <div className="space-y-3 p-4 sm:p-5">
       <h2 className="font-display text-2xl text-primary">JOGO DO GOSMÃO</h2>

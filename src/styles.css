@@ -485,3 +485,26 @@
   .herois-status { margin-top: 4px; gap: 4px; }
   .herois-palco { margin-top: 4px; }
 }
+
+.jogo-card-iluminado {
+  animation: jogo-card-brilho 3s ease-in-out infinite;
+}
+
+@keyframes jogo-card-brilho {
+  0%, 100% {
+    border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--primary) 85%, transparent);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jogo-card-iluminado {
+    animation: none;
+    border-color: color-mix(in srgb, var(--primary) 65%, transparent);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+}
