@@ -1,4 +1,5 @@
 import { ResumoResponsavel } from "@/components/ResumoResponsavel";
+import { BannerColonia } from "@/components/BannerColonia";
 import { TelefoneEmergencia } from "@/components/TelefoneEmergencia";
 import type { ResumoMensalidade } from "@/components/MensalidadeResponsavel";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -81,7 +82,9 @@ function ContaPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background pl-16 text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
+      {!carregando && !session && <BannerColonia />}
+      <div className="pl-16">
       <main className="mx-auto max-w-screen-md px-5 py-10">
         <Link to="/" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
           ← Voltar
@@ -99,6 +102,7 @@ function ContaPage() {
           <Autenticacao />
         )}
       </main>
+      </div>
     </div>
   );
 }
