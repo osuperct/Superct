@@ -169,6 +169,13 @@
       "when": 1798769502426,
       "tag": "0023_colonia_config_editavel",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798771167699,
+      "tag": "0024_colonia_participantes_professor",
+      "breakpoints": true
     }
   ]
 }

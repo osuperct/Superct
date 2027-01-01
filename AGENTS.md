@@ -27,3 +27,4 @@
 
 - Keep holiday-camp orders separate from monthly fees, with server-priced submissions and private receipt uploads; only ADM confirms places; create and finish them through anon-callable database RPCs from the browser (no service key), because the external host lacks private server env vars.
 - Holiday-camp prices, card links, banner copy and the on/off switch live in the single-row colonia_config table (public read, ADM write); the order RPC prices by Brasília date against promo_ate so scheduled price changes need no cron and cannot be bypassed by the browser.
+- Expose confirmed holiday-camp participants to teachers only through the role-checked colonia_participantes RPC (name, guardian, phone, days), so prices, receipts and unconfirmed orders stay ADM-only.

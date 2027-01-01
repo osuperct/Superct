@@ -1404,6 +1404,16 @@ export type Database = {
         }
         Returns: Json
       }
+      colonia_participantes: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          dias: string[]
+          id: string
+          nome_crianca: string
+          nome_responsavel: string
+          telefone: string
+        }[]
+      }
       colonia_upload_permitido: { Args: { _nome: string }; Returns: boolean }
       conquista_comportamento: { Args: { _criterio: string }; Returns: string }
       conquista_desempenho: { Args: { _criterio: string }; Returns: string }

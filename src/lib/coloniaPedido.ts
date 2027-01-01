@@ -1,7 +1,7 @@
 import type { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
 import { queryOptions } from '@tanstack/react-query';
-import type { ColoniaConfig, pedidoColoniaSchema } from './colonia';
+import { participantesColonia, type ColoniaConfig, type pedidoColoniaSchema } from './colonia';
 
 export type ReservaColonia = { id: string; token: string; caminho: string | null };
 const MENSAGENS = ['Preencha', 'Selecione', 'Anexe', 'Pacote', 'Forma de pagamento', 'Não foi possível validar', 'Este pedido', 'O comprovante', 'A colônia'];
@@ -39,3 +39,13 @@ export async function salvarColoniaConfig(c: ColoniaConfig) {
   const { data, error } = await supabase.from('colonia_config').update(c).eq('id', 1).select('id');
   if (error || !data?.length) throw new Error('Não foi possível salvar. Confira os valores e os links.');
 }
+
+// Só devolve pedidos com vaga confirmada, e apenas para professor ou ADM (conferido no banco).
+export const coloniaParticipantesQuery = queryOptions({
+  queryKey: ['colonia-participantes'], refetchInterval: 60_000,
+  queryFn: async () => {
+    const { data, error } = await supabase.rpc('colonia_participantes');
+    if (error) throw error;
+    return participantesColonia(data ?? []);
+  },
+});

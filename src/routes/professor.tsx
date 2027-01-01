@@ -9,6 +9,7 @@ import { AvaliacaoProfessor } from "@/components/AvaliacaoProfessor";
 import { AvisosProfessor } from "@/components/AvisosProfessor";
 import { EnvioPush } from "@/components/EnvioPush";
 import { ListaChamada } from "@/components/ListaChamada";
+import { ColoniaProfessor } from "@/components/ColoniaProfessor";
 import { AvaliacaoSuper } from "@/components/AvaliacaoSuper";
 
 import { criarAlunoProfessor } from "@/lib/adm";
@@ -550,6 +551,8 @@ function Painel({ professorId }: { professorId: string }) {
           </Link>
         ) : null}
       </section>
+
+      <ColoniaProfessor />
 
       <ListaChamada
         alunos={porNome.filter(

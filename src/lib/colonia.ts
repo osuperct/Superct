@@ -45,3 +45,16 @@ export const pedidoColoniaSchema = z.object({
 });
 export function valorColonia(q: number, c: ColoniaConfig = COLONIA_PADRAO, hoje: string = hojeBrasilia()) { const p = pacotesColonia(c, hoje).find(p => p.quantidade === q); if(!p) throw new Error('Pacote inválido.'); return p.valor; }
 export const brlColonia = (v: number) => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+export type ParticipanteColonia = { nome_crianca: string; nome_responsavel: string; telefone: string; dias: string[] };
+const chaveCrianca = (p: ParticipanteColonia) => `${p.nome_crianca.trim().toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ')}|${p.telefone}`;
+/** Lista do professor: uma linha por criança, somando os dias pagos de todos os pedidos confirmados dela. */
+export function participantesColonia(pedidos: ParticipanteColonia[]): ParticipanteColonia[] {
+  const mapa = new Map<string, ParticipanteColonia>();
+  for (const p of pedidos) {
+    const k = chaveCrianca(p), atual = mapa.get(k);
+    mapa.set(k, { ...(atual ?? p), nome_crianca: (atual ?? p).nome_crianca.trim(), dias: [...new Set([...(atual?.dias ?? []), ...p.dias])].sort() });
+  }
+  return [...mapa.values()].sort((a, b) => a.nome_crianca.localeCompare(b.nome_crianca, 'pt-BR'));
+}
+export const diaColonia = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;

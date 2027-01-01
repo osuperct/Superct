@@ -154,6 +154,7 @@ function AdmPage() {
     <Casca>
       <PainelDia />
       <BuscaAdm />
+      <ColoniaAdm />
       <section className="rounded-lg border border-border bg-card/40 p-4">
         <h2 className="flex items-center gap-2 font-display text-lg tracking-tight">
           <CircleDollarSign className="size-4 text-primary" /> MATRÍCULAS ATIVAS OU INATIVAS
@@ -194,7 +195,6 @@ function AdmPage() {
       <AppMidias />
 
       <ProdutosAdm />
-      <ColoniaAdm />
       <div id="pedidos" className="scroll-mt-4"><PedidosAdm /></div>
 
 

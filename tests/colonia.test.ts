@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {COLONIA_PADRAO,DIAS_COLONIA,hojeBrasilia,pacotesColonia,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
+import {COLONIA_PADRAO,DIAS_COLONIA,hojeBrasilia,pacotesColonia,participantesColonia,pedidoColoniaSchema,valorColonia} from '../src/lib/colonia';
 const base={nome_responsavel:'Responsável teste',nome_crianca:'Criança teste',telefone:'35988887777',forma:'Pix',mime:'image/png'};
 const PROMO='2027-01-04',DEPOIS='2027-01-05';
 describe('ingressos da colônia',()=>{
@@ -36,4 +36,13 @@ describe('ingressos da colônia',()=>{
   it('rejeita fim de semana e datas fora da colônia',()=>expect(pedidoColoniaSchema.safeParse({...base,quantidade:1,dias:['2027-01-16']}).success).toBe(false));
   it('rejeita dias duplicados e quantidade incorreta',()=>{expect(pedidoColoniaSchema.safeParse({...base,quantidade:5,dias:Array(5).fill(DIAS_COLONIA[0])}).success).toBe(false);expect(pedidoColoniaSchema.safeParse({...base,quantidade:5,dias:DIAS_COLONIA.slice(0,4)}).success).toBe(false);});
   it('exige comprovante para Pix',()=>expect(pedidoColoniaSchema.safeParse({...base,mime:undefined,quantidade:1,dias:DIAS_COLONIA.slice(0,1)}).success).toBe(false));
+  it('lista do professor junta os pedidos confirmados da mesma criança e soma os dias pagos',()=>{
+    const lista=participantesColonia([
+      {nome_crianca:'Noah Benjamin',nome_responsavel:'Lana Souza',telefone:'35999990000',dias:['2027-01-12','2027-01-11']},
+      {nome_crianca:'Ana Clara',nome_responsavel:'Bia',telefone:'35988880000',dias:['2027-01-18']},
+      {nome_crianca:' noah  benjamin',nome_responsavel:'Lana Souza',telefone:'35999990000',dias:['2027-01-12','2027-01-20']},
+    ]);
+    expect(lista.map(p=>p.nome_crianca)).toEqual(['Ana Clara','Noah Benjamin']);
+    expect(lista[1]?.dias).toEqual(['2027-01-11','2027-01-12','2027-01-20']);
+  });
 });
