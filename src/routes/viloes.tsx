@@ -1,10 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Gamepad2 } from "lucide-react";
 import { VILOES } from "@/data/viloes";
+import gosmao from "@/assets/gosmao-personagem.jpg.asset.json";
+import { assetUrl } from "@/lib/assetUrl";
+
+const VILOES_APRESENTACAO = [
+  ...VILOES,
+  {
+    nome: "Gosmão",
+    poder: "Sujeira e preguiça",
+    desc: "Ele virou monstro de tanta sujeira por não gostar de tomar banho e não gosta de estudar.",
+    cor: "#4ade80",
+    img: assetUrl(gosmao),
+  },
+];
 
 const TITLE = "Vilões do Super CT — Conheça os desafios | Professor Tio Victor";
 const DESCRIPTION =
-  "Conheça os vilões do Super CT: Lorde Lag, Sonekão, Choralina, Tropecildo, Doceman e Respondão — os inimigos que as crianças derrotam no treino.";
+  "Conheça os vilões do Super CT: Lorde Lag, Sonekão, Choralina, Tropecildo, Doceman, Respondão e Gosmão — os inimigos que as crianças derrotam no treino.";
 
 export const Route = createFileRoute("/viloes")({
   head: () => ({
@@ -41,7 +54,7 @@ function ViloesPage() {
         </Link>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {VILOES.map((v) => (
+          {VILOES_APRESENTACAO.map((v) => (
             <article
               key={v.nome}
               className="overflow-hidden rounded-xl border border-border bg-card"
@@ -52,6 +65,7 @@ function ViloesPage() {
                   src={v.img}
                   alt={`${v.nome} — vilão do Super CT que representa ${v.poder}`}
                   loading="lazy"
+                  style={v.nome === "Gosmão" ? { aspectRatio: "686 / 906" } : undefined}
                   className="h-auto w-full object-contain"
                 />
               </div>
