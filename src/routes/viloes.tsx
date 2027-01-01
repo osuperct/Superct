@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Gamepad2 } from "lucide-react";
 import { VILOES } from "@/data/viloes";
-import gosmao from "@/assets/gosmao-personagem.jpg.asset.json";
+import gosmao from "@/assets/gosmao-card-fundo.jpg.asset.json";
 import { assetUrl } from "@/lib/assetUrl";
 
 const VILOES_APRESENTACAO = [
@@ -9,7 +9,7 @@ const VILOES_APRESENTACAO = [
   {
     nome: "Gosmão",
     poder: "Sujeira e desinteresse",
-    desc: "Ele virou monstro de tanta sujeira por não gostar de tomar banho e não gosta de estudar.",
+    desc: "Ele faz você não gostar de estudar e te deixa fedido e sujo",
     cor: "#4ade80",
     img: assetUrl(gosmao),
   },
