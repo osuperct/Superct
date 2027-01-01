@@ -9,7 +9,7 @@ const VILOES_APRESENTACAO = [
   {
     nome: "Gosmão",
     poder: "Sujeira e desinteresse",
-    desc: "Ele faz você não gostar de estudar e te deixa fedido e sujo",
+    desc: "Ele faz você não gostar de estudar e te deixa fedido e sujo.",
     cor: "#4ade80",
     img: assetUrl(gosmao),
   },
