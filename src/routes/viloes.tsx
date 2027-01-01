@@ -8,7 +8,7 @@ const VILOES_APRESENTACAO = [
   ...VILOES,
   {
     nome: "Gosmão",
-    poder: "Sujeira e preguiça",
+    poder: "Sujeira e desinteresse",
     desc: "Ele virou monstro de tanta sujeira por não gostar de tomar banho e não gosta de estudar.",
     cor: "#4ade80",
     img: assetUrl(gosmao),
