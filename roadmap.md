@@ -13,6 +13,8 @@
 - [x] Seção Colônia SUPER na área ADM com número piscando e lista Colônia SUPER CT do professor com dias pagos.
 - [x] Balanço financeiro da colônia na área ADM, com valor pago por participante e total das vagas confirmadas.
 
+- [ ] Fotos do banner e da compra com deslize, envio e exclusão pela área APP; incluir IMG_20270101_173438_656.jpg.
+
 # Solicitação anterior pendente
 - [ ] Segundo telefone obrigatório diferente do principal nas novas matrículas.
 
